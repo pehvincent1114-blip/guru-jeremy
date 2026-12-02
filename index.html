@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 手机横屏时，按电脑版的宽度排版（整页等比缩小），效果和电脑一样；竖屏保留手机排版并提示横屏 */
+(function(){
+  const m = document.querySelector('meta[name=viewport]'); if(!m) return;
+  const phone = Math.min(screen.width, screen.height) < 600;
+  if(!phone) return;
+  const land = () => { const o = screen.orientation && screen.orientation.type; return o ? o.indexOf('landscape') === 0 : Math.abs(window.orientation||0) === 90; };
+  function apply(){ m.setAttribute('content', land() ? 'width=1280, initial-scale=1' : 'width=device-width, initial-scale=1'); }
+  apply(); addEventListener('orientationchange', () => setTimeout(apply, 120));
+  if(screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', () => setTimeout(apply, 120));
+})();
+</script>
+
+<title>Jeremy 马来文 Zoom 网课 | Guru Bahasa Malaysia</title>
+<style>
+:root{--bg:#07090d;--card:#10141b;--ink:#f1ece2;--mute:#a7a59d;--line:#232833;--gold:#d6b36a;--red:#d95f5f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.7 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:0}
+/* 双语切换：中文显示 .zh，英文显示 .en */
+body:not(.en) .en{display:none!important}
+body.en .zh{display:none!important}
+h1,h2,h3,.rm{line-height:1.15;letter-spacing:-.01em;font-family:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;font-weight:600}
+.wrap{max-width:1050px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{color:var(--gold);font-weight:800;margin-bottom:10px}
+h2{font-size:clamp(28px,5.2vw,50px);margin-bottom:14px}
+.lead{color:var(--mute);max-width:46ch;margin-bottom:30px}
+.btn{display:inline-block;background:var(--gold);color:#17120a;font-weight:800;text-decoration:none;padding:14px 28px;border-radius:99px;border:0;font:inherit;font-weight:800;cursor:pointer}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:linear-gradient(rgba(11,18,32,.85),transparent)}
+nav b{font-size:18px}
+nav .navr{display:flex;gap:8px;align-items:center}
+nav .nbtn{color:var(--ink);text-decoration:none;background:none;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);border-radius:99px;padding:5px 16px;cursor:pointer;line-height:1.7}
+#bgm{display:inline-grid;place-items:center;width:34px;height:34px;padding:0!important}#bgm[hidden]{display:none}#bgm .on{display:none}#bgm.play .on{display:inline}#bgm.play .off{display:none}#bgm.play{border-color:var(--gold)!important;color:var(--gold)!important}
+nav button{color:var(--ink);background:none;font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--ink);border-radius:99px;padding:5px 16px;cursor:pointer}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:30;width:0}
+
+/* 首屏：滚动控制视频 */
+.hero{height:600vh}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:absolute;left:24px;right:24px;top:15vh;opacity:calc(1 - var(--p) * 9);pointer-events:none}
+.stage .intro h1{position:static;transform:none;opacity:1;font-size:clamp(30px,6.2vw,68px);max-width:18ch;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.intro .sub2{margin-top:14px;max-width:38ch;color:#dbe6f7}
+.intro .btn{margin-top:18px;pointer-events:auto}
+.caps{position:absolute;left:24px;right:24px;bottom:15vh;height:120px;pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:0;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.cap.on{opacity:1;transform:none}
+.cap h2{font-size:clamp(22px,4.4vw,42px);margin:0;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.cap .btn{margin-top:16px;pointer-events:auto}
+@media(min-width:900px){.cap:first-child{bottom:67vh}}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;--p:0;background:linear-gradient(#0e1424,#07090d)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(11,18,32,.65),rgba(11,18,32,.2) 45%,rgba(11,18,32,.85))}
+.stage h1{position:absolute;left:24px;right:24px;top:19vh;font-size:clamp(34px,7.5vw,84px);max-width:16ch;text-shadow:0 2px 30px rgba(0,0,0,.6);
+  transform:translateY(calc(var(--p) * -22vh));opacity:calc(1 - var(--p) * 1.8)}
+.stage .sub{position:absolute;left:24px;right:24px;top:calc(19vh + clamp(120px,24vw,260px));max-width:38ch;color:#dbe6f7;opacity:calc(1 - var(--p) * 2.6)}
+.stage .sub .btn{margin-top:18px}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#dbe6f7;font-size:14px;opacity:calc(1 - var(--p) * 6);white-space:nowrap}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.box b{font-size:32px}.box h3{font-size:20px;margin:10px 0 6px}.box p{color:var(--mute);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chips span{border:1.5px solid var(--gold);color:var(--gold);border-radius:99px;padding:6px 16px;font-weight:700}
+
+/* 翻转单词卡 */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flip{perspective:900px;height:170px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.on>div{transform:rotateY(180deg)}
+.flip i{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;backface-visibility:hidden;padding:12px;text-align:center;font-style:normal}
+.f1{background:var(--card);border:1px solid var(--line);font-size:22px;font-weight:800}
+.f2{background:var(--gold);color:#1a1405;font-size:24px;font-weight:800;transform:rotateY(180deg)}
+.flip small{font-size:13px;font-weight:500;opacity:.7}
+
+/* 横向滚动：五个理由 */
+.hz{height:340vh;padding:0}
+.hzpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.hzpin h2{padding:0 24px;margin:0}
+.track{display:flex;gap:18px;padding:0 24px;width:max-content;will-change:transform}
+.k{color:#fff;width:min(78vw,380px);height:44vh;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.k b{font-size:60px;line-height:1;opacity:.9}.k h3{font-size:24px;margin-bottom:6px}.k p{font-size:16px;opacity:.93}
+.k1{background:linear-gradient(160deg,#1c3a6e,#3d6fc0)}.k2{background:linear-gradient(160deg,#6b3a1c,#d68a3d)}
+.k3{background:linear-gradient(160deg,#145a4e,#43b79c)}.k4{background:linear-gradient(160deg,#5a1c4e,#b0489a)}.k5{background:linear-gradient(160deg,#4a3a10,#c9a227)}
+
+/* 老师 */
+.teacher{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start}
+.photo{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#1c2c4c,#2d4678);display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.empty img{display:none}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.social a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px}
+.social a:hover{border-color:var(--gold)}
+
+/* 时间表 */
+.sched{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.sched td{padding:14px 18px;border-bottom:1px solid var(--line)}
+.sched tr:last-child td{border-bottom:0}
+.sched td:first-child{font-weight:800;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-left:8px}
+.tag.full{background:var(--red);color:#fff}.tag.note{background:var(--gold);color:#1a1405}
+.trial{margin-top:26px;border:1px solid var(--gold);border-radius:24px;padding:30px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.trial .rm{font-size:clamp(26px,5vw,40px);margin-bottom:6px}
+.trial p{color:var(--mute);max-width:40ch}
+
+/* 照片墙 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ph{position:relative;border-radius:16px;overflow:hidden;background:var(--card);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:10px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ph.empty img{display:none}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(10,14,22,.94);display:none;place-items:center;padding:16px;opacity:0;transition:opacity .3s}
+#lb.on{display:grid}#lb.show{opacity:1}
+#lb img{max-width:100%;max-height:88vh;border-radius:14px;transform:scale(.85);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+#lb.show img{transform:scale(1)}
+#lbx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+/* 首屏第一幕：老师专业照 + 环绕的学生照片（可悬停、可点击放大） */
+#orbitwrap{position:absolute;inset:0;z-index:5;pointer-events:none}
+#portrait{position:absolute;z-index:8;left:50%;bottom:0;height:var(--ph,70vh);aspect-ratio:3/4;transform-origin:50% 100%;pointer-events:none;display:grid;place-items:end center;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 20px 60px rgba(27,42,65,.28);background:#f1e9d8}
+#portrait video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#portrait img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+#portrait.cut{background:none;box-shadow:none;overflow:visible;border-radius:0}
+#portrait.cut img{object-fit:fill}
+#portrait.cut img{display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+#portrait.empty{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(214,179,106,.18));font:600 90px Georgia,serif;color:var(--gold);padding-bottom:20px}
+.quote{position:absolute;right:24px;bottom:9vh;max-width:26ch;text-align:right;font:italic 500 18px/1.5 Georgia,"Songti SC",serif;color:var(--ink);z-index:6;opacity:calc(1 - var(--p) * 9);pointer-events:none;display:none}
+.quote i{display:block;margin-top:8px;font:600 14px system-ui,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+@media(min-width:900px){.intro{top:auto;bottom:9vh;max-width:min(400px,28vw);z-index:6}.stage .intro h1{font-size:clamp(32px,3.1vw,48px);max-width:none}.quote{display:block}}
+.orb{position:absolute;left:0;top:0;width:clamp(104px,27vw,250px);aspect-ratio:3/2;border-radius:12px;overflow:hidden;border:0;background:#1a2030;display:grid;place-items:center;font-size:14px;color:var(--mute);text-align:center;line-height:1.3;pointer-events:auto;cursor:zoom-in;box-shadow:0 10px 30px rgba(0,0,0,.55);transition:box-shadow .3s,filter .3s;will-change:transform}
+.orb img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+@media(min-width:900px){.orb{width:clamp(150px,16vw,260px)}}
+.orb:hover,.orb:focus-visible{box-shadow:0 0 50px 6px rgba(255,255,255,.55),0 0 14px rgba(255,255,255,.7);filter:brightness(1.12);outline:none}
+.orb:active{box-shadow:0 0 80px 14px rgba(255,255,255,.8),0 0 20px #fff;filter:brightness(1.3)}
+
+/* 3D 旋转照片环 */
+.ringsec{height:420vh;padding:0}
+.ringpin{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,rgba(214,179,106,.10),transparent)}
+.rtitle{position:absolute;top:9vh;left:24px;right:24px;text-align:center;z-index:2}
+.rtitle .lead{margin:0 auto}
+.rscene{position:absolute;left:0;right:0;bottom:6vh;height:60vh;perspective:1400px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none}
+.ring{position:relative;width:clamp(140px,32vw,250px);aspect-ratio:3/4;transform-style:preserve-3d}
+.card3{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:#10141b;box-shadow:0 30px 60px rgba(0,0,0,.65);backface-visibility:hidden;will-change:opacity,filter}
+.card3 img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:auto;cursor:zoom-in;-webkit-user-drag:none}
+.card3.demo{display:grid;place-items:center;background:linear-gradient(160deg,#1c2740,#0e1220);color:var(--mute);font:600 46px Georgia,serif;text-align:center}
+.card3.demo small{display:block;font:500 13px system-ui,sans-serif;margin-top:4px}
+.rcount{position:absolute;bottom:2.5vh;left:0;right:0;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+.wa{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:440px;margin:0 auto}
+footer{padding:50px 0;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.grid3,.teacher{grid-template-columns:1fr}.cards4{grid-template-columns:repeat(2,1fr)}.gal{grid-template-columns:repeat(2,1fr)}}
+/* 第一页：独立的静态首屏（不随滚动变化），字幕样式参考 motionsites 的作品集 */
+.home{position:relative;height:100svh;height:100dvh;z-index:2;overflow:hidden;background:radial-gradient(55% 60% at 50% 55%,rgba(255,255,255,.9),transparent 75%),linear-gradient(#f7f6f2,#e8ebf2);--p:0;will-change:opacity,transform}
+.hbar{position:absolute;left:0;right:0;top:70px;z-index:7;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;padding:0 12px;font:400 12px/1.4 Georgia,"Songti SC","Noto Serif CJK SC",serif;color:#b9bcc6;pointer-events:none}
+.hbar>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#e7e5df}
+.hbar em{display:none}
+.hbar .dot{width:7px;height:7px;border-radius:50%;background:#fff;display:inline-block}
+.home .intro{position:absolute;left:24px;right:24px;top:132px;bottom:auto;max-width:none;z-index:6;display:flex;flex-direction:column;pointer-events:none;opacity:1}
+.home .intro .sub2{order:-1;margin:0 0 14px;max-width:none;font:500 11px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#aeb2be}
+.home .intro h1{position:static;transform:none;margin:0;font:500 clamp(34px,9vw,52px)/1.04 "Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.025em;color:#ecebe8;text-shadow:none;max-width:none}
+@media(min-width:900px){
+  .hbar{top:31px;transform:translateY(-50%);flex-direction:row;justify-content:center;align-items:center;gap:22px;padding:0 24px;font-size:15px}
+  .hbar em{display:inline;font-size:18px}
+  .home .intro{top:auto;bottom:9vh;left:clamp(24px,5vw,76px);max-width:min(520px,25vw)}
+  .home .intro h1{font-size:clamp(40px,4.8vw,70px)}
+  body.en .home .intro h1{font-size:clamp(28px,3.3vw,50px)}
+  .home .intro .sub2{letter-spacing:.14em}
+  .quote{display:block;max-width:min(26ch,24vw)}
+}
+
+/* 第二页：叠化进入的滚动视频（scroll-world-storytelling）*/
+.story{position:relative}
+.sstage{position:sticky;top:0;height:100svh;height:100dvh;overflow:hidden;background:#07090d}
+#sv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#vfall{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#6f788c;font-size:14px;background:radial-gradient(ellipse at 50% 70%,#16241c,#07090d 70%)}
+#vfall.hide{display:none}
+.shade2{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,8,14,.45),transparent 35%,transparent 65%,rgba(5,8,14,.45))}
+.pn{position:absolute;z-index:6;opacity:0;visibility:hidden;pointer-events:none;color:var(--ink);transform:translateY(var(--ty,0px))}
+.pn.on{pointer-events:auto}
+.pn h2{font-size:clamp(24px,2.9vw,44px);line-height:1.22;margin:0 0 12px;font-family:"Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.8)}
+.pn p{font-size:clamp(14px,1.3vw,18px);line-height:1.7;color:#e3dfd4;margin:0;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.pn i.bar2{display:none!important;width:46px;height:2px;background:var(--gold);margin:0 0 14px}
+.glass{background:rgba(9,13,22,.66);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.pn.cta{text-align:center}
+.pn.cta .btn{margin-top:20px;pointer-events:auto}
+/* 老师卡片 */
+.tc-h{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.tc-av{width:68px;height:68px;border-radius:50%;background:linear-gradient(#24324f,#121a2c);overflow:hidden;flex:none;display:grid;place-items:center;font:700 26px Georgia,serif;color:#9fb0d6}
+.tc-av img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.tc-h b{display:block;font:600 22px Georgia,serif}.tc-h small{color:#aeb2be;font-size:12.5px}
+.tcard p{font-size:13px!important;line-height:1.6!important;margin-bottom:8px!important;color:#d9d6cc!important}
+.tcard .social{margin-top:8px;gap:7px}.tcard .social a{font-size:12.5px;padding:4px 12px}
+.sch2{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px}
+.sch2 div{display:flex;flex-direction:column;line-height:1.35}.sch2 b{font-size:12.5px}.sch2 span{color:#c9c5b9}
+.sch2 .tag{margin:2px 0 0;align-self:flex-start;font-size:10.5px;padding:1px 8px}
+.sch-t{font-size:12px;color:var(--gold);font-weight:800;margin-top:12px;letter-spacing:.06em}
+/* 家长反馈 */
+.rv6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rv6 .ph{aspect-ratio:3/4!important;border-radius:10px}
+/* 小游戏 */
+.game{margin-top:16px}
+.game h4{font-size:13px;line-height:1.6;font-weight:600;color:#dcd8cc;margin:0 0 10px}
+.g-tree{font-size:26px;letter-spacing:4px;margin-bottom:6px}
+.g-q{font:600 19px/1.35 Georgia,serif;margin:4px 0 2px}.g-hint{font-size:12.5px;color:#aeb2be;margin-bottom:10px}
+.g-o{display:grid;gap:8px}
+.g-o button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left}
+.g-o button:hover{border-color:var(--gold)}
+.g-o button.right{background:#1f7a46;border-color:#3fcf82}.g-o button.wrong{background:#5a1f2a;border-color:#ff6b81}
+.g-o button.ok{background:#1f7a46;border-color:#3fcf82}.g-o button.no{background:#7a2230;border-color:#ff6b81;animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.g-win{font-size:15px;line-height:1.6;font-weight:700;color:#ffe3a0}
+.g-win button{margin-top:10px;font:inherit;font-weight:800;background:var(--gold);color:#17120a;border:0;border-radius:99px;padding:8px 18px;cursor:pointer}
+/* 手机：文字在上，卡片在下 */
+@media(max-width:899px){
+  .pn{left:16px;right:16px;width:auto;transform:translateY(var(--ty,0px))}
+  .pn.top{top:78px}.pn.bot{bottom:3vh;max-height:46vh;overflow-y:auto}
+  .pn.ct.bot{bottom:7vh}
+}
+@media(min-width:900px){
+  .pn{top:50%;transform:translateY(calc(-50% + var(--ty,0px)))}
+  .pn.r{right:6vw;width:min(430px,35vw)}.pn.l{left:4vw;width:min(430px,35vw)}
+  .pn.nar{width:var(--w,20vw);right:2vw}.pn.nar h2{font-size:clamp(19px,1.8vw,28px)}
+  .pn.l.up{top:9vh;transform:translateY(var(--ty,0px))}.pn.l.up h2{font-size:clamp(20px,2.2vw,32px)}
+  .pn.l2{left:4vw;top:auto;bottom:5vh;width:min(400px,30vw);transform:translateY(var(--ty,0px))}
+  .pn.cta{left:50%;right:auto;width:min(720px,80vw);transform:translate(-50%,calc(-50% + var(--ty,0px)))}
+}
+/* 最后一页：左文字右照片 */
+.pn.fin{display:grid;gap:24px;align-items:center}
+.pn.fin .fin-t{text-align:left}
+.pn.fin h2{font-size:clamp(26px,3.4vw,52px)}
+.gbtn{position:relative;overflow:hidden;display:inline-block;margin-top:22px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.05em;border:0;border-radius:99px;padding:14px 38px;background:linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.22) 100%);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(255,255,255,.12),0 12px 32px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);text-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:auto;transition:transform .3s,box-shadow .3s,background .3s}
+.gbtn::before{content:'';position:absolute;left:8%;right:8%;top:2px;height:46%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));opacity:.55;pointer-events:none}
+.gbtn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.gbtn::before{content:'';position:absolute;left:6%;right:6%;top:2px;height:46%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.gbtn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s;z-index:-1;pointer-events:none}
+.gbtn:hover{transform:translateY(-3px);background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.24) 45%,rgba(255,255,255,.4) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 6px rgba(255,255,255,.18),0 18px 40px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.3)}
+.gbtn:hover::after{left:130%}
+.gbtn:hover::after{left:120%}
+.gbtn:active{transform:translateY(0)}
+.fin-p{border-radius:26px;overflow:hidden;background:#e9ecf2;width:min(48vw,calc(76vh*1.2));aspect-ratio:6/5;justify-self:end;box-shadow:0 24px 60px rgba(40,60,100,.22);line-height:0}
+.fin-p img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:899px){.pn.fin{bottom:4vh;max-height:none;overflow:visible;grid-template-columns:1fr 45%}.fin-p{width:min(45vw,calc(36vh*1.2))}.pn.fin h2{font-size:clamp(20px,5vw,28px)}.pn.fin p{font-size:13px}}
+@media(min-width:900px){.pn.fin{left:5vw;right:3vw;width:auto;grid-template-columns:1fr 48vw;transform:translateY(calc(-50% + var(--ty,0px)))}}
+/* 最后一页：白色背景 */
+#finbg{position:absolute;inset:0;z-index:5;opacity:0;pointer-events:none;background:radial-gradient(50% 60% at 18% 78%,rgba(214,179,106,.28),transparent 70%),radial-gradient(45% 55% at 85% 12%,rgba(120,160,230,.25),transparent 70%),linear-gradient(160deg,#fbfaf6,#eef1f7)}
+body.lt nav{background:linear-gradient(rgba(255,255,255,.85),transparent)}
+body.lt nav b,body.lt nav .nbtn,body.lt nav button,body.lt #lang{color:#14171f!important}body.lt nav .nbtn,body.lt nav button,body.lt #lang{border-color:#14171f!important}
+.pn.fin h2,.pn.fin p{color:#14171f;text-shadow:none}
+.pn.fin p{color:#4a5160}
+.fin-p{box-shadow:0 24px 60px rgba(40,60,100,.22)}
+.gbtn{color:#14171f;text-shadow:none;background:linear-gradient(135deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.4) 50%,rgba(255,255,255,.7) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 1.5px 0 #fff,inset 0 -3px 8px rgba(120,140,180,.18),0 12px 30px rgba(40,60,110,.22),0 2px 8px rgba(40,60,110,.15)}
+.gbtn:hover{background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.7) 50%,#fff 100%);box-shadow:inset 0 0 0 1px #fff,inset 0 1.5px 0 #fff,inset 0 -3px 8px rgba(120,140,180,.22),0 18px 40px rgba(40,60,110,.28),0 4px 12px rgba(40,60,110,.18)}
+.gbtn::before{opacity:.8}
+/* 第三个停点：字幕在云里，家长反馈照片横向滑动 */
+.pn.cap3{text-align:center}.pn.cap3 h2{font-size:clamp(20px,2.3vw,34px)}
+.pn.band{left:0;right:0;width:auto;transform:none!important;top:44vh}
+.bandt{text-align:center;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7);margin-bottom:14px}
+.bandv{position:relative;height:calc(25vh + 70px);margin:-35px 0;perspective:900px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.bandk{position:absolute;left:0;top:35px;height:25vh;display:flex;gap:14px;will-change:transform}
+.bandk .ph{flex:none;height:25vh;width:calc(25vh*.75);padding:0;border:0;border-radius:12px;aspect-ratio:auto!important;will-change:transform,opacity,filter;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.bandk .ph{cursor:grab;transition:box-shadow .25s}.bandk .ph::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.45),rgba(255,255,255,.08) 60%,transparent)}
+.bandk .ph.empty{border:0;outline:0}
+.bandk .ph:hover{box-shadow:0 0 34px 8px rgba(255,255,255,.55),0 14px 34px rgba(0,0,0,.45)}.bandk .ph:hover::after{opacity:1}
+.bandv{touch-action:pan-y;user-select:none}.bandv.drag .ph{cursor:grabbing}
+.bandk .ph img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+@media(min-width:900px){.pn.cap3{left:21vw;width:31vw;top:26vh;transform:translateY(calc(-50% + var(--ty,0px)))}}
+@media(max-width:899px){.pn.band{top:40vh;bottom:auto;max-height:none;overflow:visible}.bandv{height:calc(22vh + 70px)}.bandk{height:22vh}.bandk .ph{height:22vh;width:calc(22vh*.75)}}
+/* 第一页：白色背景 */
+.hbar{color:#5a6070}.hbar>span{color:#14171f}.hbar .dot{background:#14171f}
+.home .intro .sub2{color:#6b7280}.home .intro h1{color:#14171f}
+.quote{color:#14171f}.hint{color:#5a6070}
+.orb{background:#dfe3ec}
+.orb:hover,.orb:focus-visible{box-shadow:0 18px 44px rgba(40,60,100,.38);filter:brightness(1.05)}
+.orb:active{box-shadow:0 8px 24px rgba(40,60,100,.45);filter:brightness(1.1)}
+/* 老师简介：左照片 右文字 */
+.pn.tprof{display:grid;grid-template-columns:38% 1fr;gap:22px;align-items:stretch;padding:18px}
+.tp-ph{border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#243455,#0f1626);min-height:30vh}
+.tp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.tp-ph.empty{display:none}
+.tp-tx{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.tp-tx small{font:600 10.5px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#b8bcc8;margin-bottom:8px}
+.tp-tx h3{font:600 clamp(24px,2.6vw,38px)/1.1 "Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;margin-bottom:12px;color:#fff}
+.tp-tx p{font:500 clamp(14px,1.15vw,17px)/1.75 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#e3e1da;margin:0 0 8px;letter-spacing:.02em}
+.tp-tx p.lead{font-size:clamp(16px,1.45vw,21px);font-weight:700;color:#fff}
+.tp-tx p.end{color:var(--gold);font-weight:700}
+@media(min-width:900px){.pn.tprof{left:4.5vw;width:46vw;top:50%;bottom:auto;transform:translateY(calc(-50% + var(--ty,0px)))}.tp-ph{min-height:46vh}}
+@media(max-width:899px){.pn.tprof{grid-template-columns:34% 1fr;gap:12px;padding:12px}.tp-tx p{font-size:13px;line-height:1.6;margin-bottom:5px}.tp-tx h3{font-size:20px;margin-bottom:6px}.tp-tx small{display:none}.tp-ph{min-height:0}}
+/* 视频最黑一幕：时间表 */
+.pn.sch4{text-align:center;pointer-events:none}
+.s4k{display:block;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;color:#9aa0ad;margin-bottom:12px}
+.pn.sch4 h2{margin-bottom:22px}
+.pn.sch4 .sch2{border:0;margin:0;padding:0;font-size:clamp(14px,1.5vw,19px);gap:14px 40px;text-align:left}
+.pn.sch4 .sch2 b{font-size:inherit;color:#fff}.pn.sch4 .sch2 .tag{margin-left:10px;font-size:11px;vertical-align:middle}
+@media(min-width:900px){.pn.sch4{left:50%;right:auto;width:min(720px,70vw);top:50%;transform:translate(-50%,calc(-50% + var(--ty,0px)))}}
+@media(max-width:899px){.pn.sch4{top:18vh;bottom:auto}}
+/* 最后一页：社交链接，纯文字，无框 */
+.flinks{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:38px}
+.flinks a{color:#14171f;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;pointer-events:auto;opacity:.78;transition:opacity .2s}
+.flinks a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+/* 老师卡片：白底 */
+.pn.tprof{background:rgba(255,255,255,.95);border:1px solid #fff;color:#14171f;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.tp-tx small{color:#3a4150}.tp-tx h3{color:#0d1017}.tp-tx p{color:#161a22;font-weight:600}.tp-tx p.lead{color:#0d1017}.tp-tx p.end{color:#7a5608}
+.tp-ph{background:#e9ecf2}
+/* 视频之后的两页：普通页面（不用 scroll-world） */
+.pgrid{position:relative;min-height:100svh;min-height:100dvh;display:grid;grid-template-columns:1fr 48vw;gap:24px;align-items:center;padding:70px 3vw 40px 5vw;color:#14171f;background:radial-gradient(50% 60% at 18% 78%,rgba(214,179,106,.25),transparent 70%),radial-gradient(45% 55% at 85% 12%,rgba(120,160,230,.22),transparent 70%),linear-gradient(160deg,#fbfaf6,#eef1f7);z-index:2}
+.pg-sch{grid-template-columns:48vw 1fr;padding:70px 5vw 40px 3vw}
+.pg-sch .fin-p{justify-self:start}
+.pg-t h2{font:500 clamp(28px,3.4vw,52px)/1.18 "Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:0 0 14px;color:#14171f}
+.pg-t p{font-size:clamp(15px,1.4vw,20px);color:#4a5160;margin:0}
+.pg-t .s4k{color:#8a90a0}
+.pg-sch .sch2{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:26px;padding:0;border:0;font-size:clamp(14px,1.3vw,18px)}
+.pg-sch .sch2 b{color:#14171f;font-size:inherit}.pg-sch .sch2 span{color:#4a5160}
+.pg-sch .sch2 .tag{margin-left:8px;font-size:11px;vertical-align:middle}
+.again{margin-top:34px;font-size:13px;color:#8a90a0;letter-spacing:.06em}
+#wipe{position:fixed;inset:0;z-index:40;background:#f7f6f2;opacity:0;pointer-events:none;transition:opacity .45s}
+#wipe.on{opacity:1;pointer-events:auto}
+@media(max-width:899px){.pgrid,.pg-sch{grid-template-columns:1fr;gap:22px;padding:84px 22px 40px;align-content:center}.pg-sch .fin-p{order:2;justify-self:center}.fin-p{justify-self:center;width:min(86vw,calc(38vh*1.2))}.pg-sch .sch2{grid-template-columns:1fr 1fr}}
+/* 背景音乐按钮：右下角（原来的圆形描边样式） */
+#bgm{position:fixed;left:4.5vw;bottom:22px;z-index:25;width:42px;height:42px;border-radius:50%;display:inline-grid;place-items:center;padding:0;cursor:pointer;color:var(--ink);background:rgba(7,9,13,.35);border:1.5px solid var(--ink)}
+#bgm[hidden]{display:none}
+body.lt #bgm{color:#14171f;border-color:#14171f;background:rgba(255,255,255,.6)}
+#bgm.play{border-color:var(--gold);color:var(--gold)}
+#bgmtip{position:fixed;left:4.5vw;bottom:74px;z-index:25;max-width:260px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.78);color:#fff;font-size:12.5px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .25s}
+#bgmtip.on{opacity:1}
+/* 第二页：为什么选 Jeremy（白底，左字右照片，随下滑逐条切换） */
+.why{position:relative;padding:0;height:calc(100dvh*5);z-index:2;background:linear-gradient(160deg,#fbfaf6,#eef1f7)}
+.why-stage{position:sticky;top:0;height:100svh;height:100dvh;display:grid;grid-template-columns:1fr 48vw;gap:24px;align-items:center;padding:70px 3vw 30px 5vw;color:#14171f;overflow:hidden;background:radial-gradient(50% 60% at 18% 78%,rgba(214,179,106,.25),transparent 70%),radial-gradient(45% 55% at 85% 12%,rgba(120,160,230,.22),transparent 70%),linear-gradient(160deg,#fbfaf6,#eef1f7)}
+.why-t h2{font:500 clamp(22px,2.4vw,36px)/1.2 "Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:0 0 22px;color:#14171f}
+.why-t .s4k{color:#8a90a0}
+#whyl{list-style:none;margin:0;padding:0}
+#whyl li{padding:8px 0;opacity:.32;transition:opacity .45s}
+#whyl li.on{opacity:1}
+#whyl h3{display:flex;gap:14px;align-items:baseline;margin:0;font:500 clamp(22px,2.6vw,40px)/1.25 "Playfair Display",Georgia,"Songti SC","Noto Serif CJK SC",serif;color:#14171f}
+#whyl h3 i{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#a8812f;font-style:normal}
+#whyl p{margin:0;max-height:0;overflow:hidden;opacity:0;padding-left:34px;font-size:clamp(14px,1.25vw,18px);line-height:1.7;color:#4a5160;transition:max-height .5s,opacity .5s,margin .5s}
+#whyl li.on p{max-height:120px;opacity:1;margin-top:6px}
+.why-p{position:relative;justify-self:end}
+.why-p img{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .6s,transform .9s}
+.why-p img.on{opacity:1;transform:none}
+@media(max-width:899px){.why-stage{grid-template-columns:1fr;gap:16px;padding:76px 20px 20px;align-content:start}.why-p{justify-self:center;width:min(86vw,calc(30vh*1.2))}.why-t h2{margin-bottom:12px}#whyl li{padding:4px 0}#whyl h3{font-size:19px}#whyl p{font-size:13px;padding-left:30px}}
+
+#sway{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#shint{position:absolute;z-index:4;pointer-events:none;opacity:0;transform:translate(-50%,0);padding:8px 16px;border-radius:99px;font-size:14px;letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .4s;animation:shp 2.2s ease-in-out infinite}
+@keyframes shp{50%{margin-top:-8px}}
+
+.mquote{display:none}
+@media(max-width:899px){
+  .home .intro{left:0;right:0;top:0;bottom:0;z-index:9}
+  .home .intro .sub2{position:absolute;top:118px;left:18px;right:18px;margin:0;text-align:center;order:0}
+  .home .intro h1{position:absolute;left:16px;bottom:15vh;max-width:44vw;font-size:clamp(22px,6.6vw,30px);line-height:1.15;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  body.en .home .intro h1{font-size:clamp(17px,5vw,22px)}
+  .mquote{display:block;position:absolute;z-index:9;right:16px;bottom:15vh;max-width:44vw;text-align:right;font:italic 500 clamp(12px,3.4vw,15px)/1.5 Georgia,"Songti SC",serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);pointer-events:none;margin:0}
+  .mquote i{display:block;margin-top:8px;font:600 clamp(9px,2.5vw,11px) system-ui,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#e8c98a}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav><b>Jeremy 马来文 🇲🇾</b><div class="navr"><a class="nbtn wa-link" href="#">WhatsApp</a><button id="lang">English</button></div></nav>
+<button id="bgm" type="button" aria-label="背景音乐 Music" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="m16 9 5 6M21 9l-5 6"/></g></svg></button>
+
+<main>
+  <div class="home" id="home">
+    
+    <div class="hbar"><span><i class="dot"></i><span class="zh">全国线上马来文专业导师</span><span class="en">Nationwide online Bahasa Malaysia tutor</span></span><em>|</em><span><i class="dot"></i><span class="zh">点一点学生快乐学习的样子</span><span class="en">Tap to see students happily learning</span></span></div>
+    <div id="orbitwrap"><div id="portrait" class="empty"><span>J</span><img alt="Jeremy"><video muted loop playsinline preload="auto" aria-label="Jeremy" style="display:none"></video></div><div id="orbit"></div></div>
+    <div class="intro">
+      <p class="sub2"><span class="zh">你好，我是 JEREMY · 实用、精准的马来文辅导</span><span class="en">HI, I'M JEREMY · PRACTICAL BAHASA COACHING</span></p>
+      <h1><span class="zh">结构清晰，<br>基础扎实。</span><span class="en">Clear structure,<br>strong fundamentals.</span></h1>
+    </div>
+    <p class="mquote"><span class="zh">帮助学生真正建立<br>马来语的自信</span><span class="en">Helping students build<br>real confidence in Malay</span><i>Guru Bahasa Malaysia</i></p>
+    <p class="quote"><span class="zh">帮助学生真正建立马来文的自信。</span><span class="en">Helping students build real confidence in Bahasa Malaysia.</span><i>Guru Bahasa Malaysia</i></p>
+    <div class="hint"><span class="zh">向下滑动；用鼠标或手指划过画面试试 ↓</span><span class="en">Scroll down · move your mouse or finger across the image ↓</span></div>
+</div>
+<section class="why" id="why"><div class="why-stage">
+  <div class="why-t"><small class="s4k"><span class="zh">WHY JEREMY</span><span class="en">WHY JEREMY</span></small><h2><span class="zh">为什么学生选择 Jeremy 老师？</span><span class="en">Why do students choose Teacher Jeremy?</span></h2><ol id="whyl"><li data-i="0"><h3><i>01</i><span class="zh">结构清晰，基础扎实。</span><span class="en">Clear structure, strong fundamentals.</span></h3><p><span class="zh">不靠死记硬背，从单词、简单句子开始，一步步建立基础。</span><span class="en">No rote memorising—start with words and simple sentences, and build your foundation step by step.</span></p></li><li data-i="1"><h3><i>02</i><span class="zh">精准、实用的辅导。</span><span class="en">Precise, practical coaching.</span></h3><p><span class="zh">提高马来文认知，少走冤枉路，把时间花在真正有用的地方。</span><span class="en">Raise your Malay awareness, avoid unnecessary detours, and spend your time where it truly counts.</span></p></li><li data-i="2"><h3><i>03</i><span class="zh">小组 Zoom 网课，全国都能上。</span><span class="en">Small-group Zoom classes, from anywhere.</span></h3><p><span class="zh">人数少，老师顾得到每个学生。每周有固定的上课时间，也有周六上午的班。</span><span class="en">Small groups, so every student gets attention. Fixed weekly slots, including a Saturday morning class.</span></p></li><li data-i="3"><h3><i>04</i><span class="zh">从小学到高中都适合。</span><span class="en">From primary to secondary school.</span></h3><p><span class="zh">小学、高中的师生和家长都欢迎，家人也可以一起了解。</span><span class="en">Primary and secondary students, parents and families are all welcome.</span></p></li><li data-i="4"><h3><i>05</i><span class="zh">家长的真实反馈。</span><span class="en">Real feedback from parents.</span></h3><p><span class="zh">每一句都是家长的真心话。</span><span class="en">Every word comes from parents' own hearts.</span></p></li></ol></div>
+  <div class="fin-p why-p" id="whyp"><img src="assets/why1.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s1.jpg'}else{this.style.display='none'}"><img src="assets/why2.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s2.jpg'}else{this.style.display='none'}"><img src="assets/why3.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s3.jpg'}else{this.style.display='none'}"><img src="assets/why4.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s4.jpg'}else{this.style.display='none'}"><img src="assets/why5.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s5.jpg'}else{this.style.display='none'}"></div>
+</div></section>
+<div class="story" id="story">
+ <div class="sstage" id="sstage">
+  <video id="sv" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div id="vfall"><span>第二页视频放这里<br>assets/scenes/story.mp4</span></div>
+  <canvas id="sway"></canvas><div class="shade2"></div>
+  <canvas id="storm"></canvas><div id="shint"><span class="zh">轻点小树苗</span><span class="en">Tap the sapling</span></div>
+
+  <!-- 0:00 -->
+  <div class="pn r nar ct bot" data-s="0"><i class="bar2"></i><h2><span class="zh">浇一点水，<br>基础一天天成长</span><span class="en">A little water,<br>and strong foundations grow</span></h2></div>
+
+  <!-- 0:05 -->
+  <div class="pn r nar ct top" data-s="1" style="--w:15vw"><i class="bar2"></i><h2><span class="zh">从一个单词，<br>一个简单句子开始。</span><span class="en">It starts with one word,<br>one simple sentence.</span></h2></div>
+  <div class="pn bot glass tprof" data-s="1">
+    <div class="tp-ph"><img src="assets/teacher-card.jpg" alt="Jeremy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/teacher.png'}else{this.parentNode.classList.add('empty')}"></div>
+    <div class="tp-tx">
+      <small><span class="zh">关于老师 · 全国线上马来文专业导师</span><span class="en">ABOUT THE TEACHER · NATIONWIDE ONLINE MALAY TUTOR</span></small>
+      <h3>Teacher Jeremy</h3>
+      <p class="lead"><span class="zh">一位专业马来文补习老师。</span><span class="en">A professional Bahasa Malaysia tutor.</span></p>
+      <p><span class="zh">欢迎小学、高中师生，家长，家人们结缘。</span><span class="en">Primary and secondary students, parents and families, welcome to connect.</span></p>
+      <p><span class="zh">教育创新思维，思维造就习惯，<br>习惯形成品质，品质决定命运。</span><span class="en">Innovative thinking in education: thoughts shape habits, habits form character, character decides destiny.</span></p>
+      <p><span class="zh">提高马来文认知，少走冤枉路。</span><span class="en">Raise your Malay awareness and avoid unnecessary detours.</span></p>
+      <p class="end"><span class="zh">我们一起慢慢变好。</span><span class="en">Let's slowly get better together.</span></p>
+    </div>
+  </div>
+
+  <!-- 0:08 -->
+  <div class="pn r bot glass" data-s="2">
+    <h2 style="font-size:clamp(18px,1.9vw,26px);margin-bottom:8px"><span class="zh">过程中，或许会遇到困难，犯错，也会有想放弃的时候。</span><span class="en">Along the way, you may face difficulties, make mistakes, and even want to give up.</span></h2>
+    <div class="game" id="game"></div>
+  </div>
+
+  <!-- 0:14 -->
+  <div class="pn cap3 ct top" data-s="3"><h2><span class="zh">但只要坚持，<br>每一点努力，<br>都会成为成长的力量。</span><span class="en">But if you keep going,<br>every bit of effort<br>becomes the strength you need to grow.</span></h2></div>
+  <div class="pn band" data-s="3"><div class="bandt"><span class="zh">家长反馈 · 真实评语</span><span class="en">PARENT FEEDBACK · REAL WORDS</span></div><div class="bandv" id="bandv"><div class="bandk" id="bandk"></div></div></div>
+
+
+ </div>
+</div>
+
+<section class="pgrid pg-sch" id="pgsch">
+  <div class="fin-p"><img src="assets/timetable.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s2.jpg'}else{this.parentNode.style.display='none'}"></div>
+  <div class="pg-t"><small class="s4k">CLASS SCHEDULE</small><h2><span class="zh">上课时间表</span><span class="en">Class schedule</span></h2>
+    <p><span class="zh">小组 Zoom 网课，欢迎私信预约。</span><span class="en">Small-group Zoom classes. Message us to book a seat.</span></p>
+    <div class="sch2" id="sched2"></div></div>
+</section>
+<section class="pgrid pg-fin" id="pgfin">
+  <div class="pg-t"><h2><span class="zh">有一天，你会感谢那个从未放弃的自己。</span><span class="en">One day, you will thank yourself for never giving up.</span></h2>
+    <p><span class="zh">Jeremy 老师在这里等你</span><span class="en">Teacher Jeremy is here waiting for you</span></p>
+    <a class="gbtn wa-link" href="#">WhatsApp</a>
+    <div class="flinks"><a href="https://www.instagram.com/ooijengherng" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@jeremyooijengherng" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/p/1XBuNm2mR3" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@ooijengherng9224/shorts" target="_blank" rel="noopener">YouTube</a><a href="https://xhslink.com/m/1V111NyzeX9" target="_blank" rel="noopener">小红书</a></div>
+    <div class="again"><span class="zh">继续下滑，重新开始 ↓</span><span class="en">Keep scrolling to start over ↓</span></div></div>
+  <div class="fin-p"><img src="assets/finale.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s1.jpg'}else{this.parentNode.style.display='none'}"></div>
+</section>
+<div id="wipe"></div>
+<div id="bgmtip"></div>
+</main>
+
+<div id="later">
+
+
+<section><div class="wrap">
+  <p class="eyebrow rv"><span class="zh">妈妈们，你家孩子是不是也这样？</span><span class="en">Does this sound like your child?</span></p>
+  <h2 class="rv"><span class="zh">别慌，交给专业的人</span><span class="en">Don't panic. Leave it to a specialist.</span></h2>
+  <div class="grid3" style="margin-top:28px">
+    <div class="box rv"><b>📚</b><h3><span class="zh">单词背了就忘</span><span class="en">Forgets vocabulary right away</span></h3><p><span class="zh">语法一窍不通，越学越没信心。</span><span class="en">Grammar makes no sense, and confidence keeps dropping.</span></p></div>
+    <div class="box rv"><b>✍️</b><h3><span class="zh">考试全靠盲猜</span><span class="en">Guesses answers in exams</span></h3><p><span class="zh">一写作文就交白卷。</span><span class="en">Hands in a blank page when it comes to essays.</span></p></div>
+    <div class="box rv"><b>😵</b><h3><span class="zh">严重“恐马症”</span><span class="en">Afraid of Bahasa Malaysia</span></h3><p><span class="zh">看到马来文就头大。</span><span class="en">Gets a headache just seeing Malay text.</span></p></div>
+  </div>
+  <p class="eyebrow rv" style="margin-top:44px"><span class="zh">招收对象</span><span class="en">Who we teach</span></p>
+  <div class="chips rv"><span>华小 SJKC</span><span>国小 SK</span><span>UASA</span><span>UEC 独中</span><span>IGCSE</span><span><i class="zh" style="font-style:normal">成人 1 对 1（对话 / 书写）</i><i class="en" style="font-style:normal">Adults 1-to-1 (speaking / writing)</i></span></div>
+</div></section>
+
+<section class="hz" id="hz">
+  <div class="hzpin">
+    <h2><span class="zh">为什么这么多学生选 Jeremy 老师</span><span class="en">Why students choose Teacher Jeremy</span></h2>
+    <div class="track" id="track">
+      <div class="k k1"><b>01</b><div><h3><span class="zh">超小班制</span><span class="en">Small groups</span></h3><p><span class="zh">最多 10 人，确保每个孩子都被照顾到，绝不沦为背景板。</span><span class="en">Max 10 students, so every child gets attention.</span></p></div></div>
+      <div class="k k2"><b>02</b><div><h3><span class="zh">趣味高效教学</span><span class="en">Fun and effective</span></h3><p><span class="zh">不读死书，独家备考方法，轻松应对 UASA / UEC / IGCSE。</span><span class="en">No rote learning. Exam strategies for UASA / UEC / IGCSE.</span></p></div></div>
+      <div class="k k3"><b>03</b><div><h3><span class="zh">100% 亲自授课</span><span class="en">100% taught by Jeremy</span></h3><p><span class="zh">资深师资，教学稳定、用心、有保障。</span><span class="en">Experienced, consistent and dedicated teaching.</span></p></div></div>
+      <div class="k k4"><b>04</b><div><h3><span class="zh">无限次视频回放</span><span class="en">Unlimited replays</span></h3><p><span class="zh">听不懂也没关系，高清录像随时温习。</span><span class="en">Missed something? Rewatch the full class recording anytime.</span></p></div></div>
+      <div class="k k5"><b>05</b><div><h3><span class="zh">量身定制教材</span><span class="en">Tailor-made materials</span></h3><p><span class="zh">重点清晰，跟着节奏走，进步看得见。</span><span class="en">Clear key points, structured notes, visible progress.</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv"><span class="zh">马上试一试</span><span class="en">Try it now</span></p>
+  <h2 class="rv"><span class="zh">点一下翻面，再听发音</span><span class="en">Tap to flip, then listen</span></h2>
+  <p class="lead rv"><span class="zh">这就是上课时的小练习。发音使用设备自带语音，部分设备可能没有马来语声音。</span><span class="en">A taste of our class activities. Pronunciation uses your device's voice, which may not support Malay on every device.</span></p>
+  <div class="cards4" id="cards"></div>
+</div></section>
+
+<section id="trial"><div class="wrap">
+  <p class="eyebrow rv"><span class="zh">补习时间表</span><span class="en">Class schedule</span></p>
+  <h2 class="rv"><span class="zh">Zoom 网课时间</span><span class="en">Zoom class times</span></h2>
+  <p class="lead rv"><span class="zh">各时段名额有限，额满即止。</span><span class="en">Slots are limited and fill up fast.</span></p>
+  <table class="sched rv" id="sched"></table>
+  <div class="trial rv">
+    <div><div class="rm"><span class="zh">补习与报名</span><span class="en">Tuition &amp; Enrolment</span></div>
+      <p><span class="zh">小班制与量身定制的马来文辅导，欢迎私信咨询。</span><span class="en">Small-group &amp; tailored Bahasa Malaysia coaching — DM to enquire.</span></p></div>
+    <a class="btn wa-link" href="#"><span class="zh">私信咨询</span><span class="en">DM to enquire</span></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow rv"><span class="zh">家长的真实评价</span><span class="en">What parents say</span></p>
+  <h2 class="rv"><span class="zh">来自家长的反馈</span><span class="en">Feedback from parents</span></h2>
+  <p class="lead rv"><span class="zh">点一下图片可以放大。</span><span class="en">Tap an image to enlarge.</span></p>
+  <div class="gal" id="reviews"></div>
+</div></section>
+
+<section class="ringsec" id="ringsec">
+  <div class="ringpin">
+    <div class="rtitle">
+      <p class="eyebrow"><span class="zh">课堂花絮</span><span class="en">In class</span></p>
+      <h2><span class="zh">学生快乐学习的样子</span><span class="en">Happy students learning</span></h2>
+      <p class="lead"><span class="zh">滑动页面，或左右拖动照片旋转浏览；点一下可放大。</span><span class="en">Scroll or drag sideways to rotate. Tap a photo to enlarge.</span></p>
+    </div>
+    <div class="rscene" id="rscene"><div class="ring" id="ring"></div></div>
+    <div class="rcount"><span id="rn">1</span> / <span id="rt">0</span></div>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p><span class="zh">想了解更多？点底部按钮，用 WhatsApp 联系 Jeremy 老师：60185730177</span><span class="en">Want to know more? Tap the button below to WhatsApp Teacher Jeremy: 60185730177</span></p>
+  <p style="margin-top:8px">© Jeremy 马来文 Zoom 网课 · Guru Bahasa Malaysia</p>
+</div></footer>
+</div>
+
+
+<div id="lb"><button id="lbx" aria-label="关闭 / Close">×</button><img alt=""></div>
+
+<script>
+const $ = s => document.querySelector(s), cl = x => Math.min(1, Math.max(0, x));
+const NUM = '60185730177';
+
+/* ---------- 你只需要改这里：照片文件名 ---------- */
+const REVIEWS  = ['r1.jpg','r2.jpg','r3.jpg','r4.jpg','r5.jpg','r6.jpg'];   // 放进 assets/reviews/
+const STUDENTS = Array.from({length:30}, (_, i) => 's' + (i+1) + '.jpg');   // 放进 assets/students/
+/* ------------------------------------------------ */
+
+// 语言切换 + WhatsApp 链接（中英各带一条预填信息）
+function setLang(en){
+  document.body.classList.toggle('en', en);
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  $('#lang').textContent = en ? '中文' : 'English';
+  const msg = en ? "Hi Teacher Jeremy, I'd like to enquire about enrolment and a trial class." : '你好 Jeremy 老师，我想咨询报名和试课。';
+  document.querySelectorAll('.wa-link').forEach(a => { a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener'; });
+  try{ localStorage.setItem('lang2', en ? 'en' : 'zh'); }catch(e){}
+}
+$('#lang').onclick = () => setLang(!document.body.classList.contains('en'));
+let saved = null; try{ saved = localStorage.getItem('lang2'); }catch(e){}
+setLang(saved === 'en');                       // 默认中文；只有访客自己点过 English 才记住
+
+// 时间表
+const SCH = [['周一 Mon','8:00pm – 9:30pm'],['周二 Tue','6:00pm – 7:30pm','英语授课','English version','note'],['周三 Wed','8:00pm – 9:30pm'],
+  ['周四 Thu','8:30pm – 10:00pm','已满','FULL','full'],['周五 Fri','8:00pm – 9:30pm'],['周六 Sat','11:00am – 12:30pm']];
+$('#sched2').innerHTML = SCH.map(r => `<div><b>${r[0]}</b><span>${r[1]}${r[2] ? `<i class="tag ${r[4]}" style="font-style:normal"><span class="zh">${r[2]}</span><span class="en">${r[3]}</span></i>` : ''}</span></div>`).join('');
+$('#sched').innerHTML = SCH.map(r => `<tr><td>${r[0]}</td><td>${r[1]}${r[2] ? `<span class="tag ${r[4]}"><span class="zh">${r[2]}</span><span class="en">${r[3]}</span></span>` : ''}</td></tr>`).join('');
+
+// 照片墙：图片不存在时显示虚线占位框
+function gallery(id, dir, files, ratio, zh, en){
+  $(id).innerHTML = files.map(f => `<figure class="ph" style="aspect-ratio:${ratio}"><span><span class="zh">${zh}</span><span class="en">${en}</span><br>${dir}/${f}</span><img src="assets/${dir}/${f}" alt="" loading="lazy" onerror="this.parentNode.classList.add('empty')"></figure>`).join('');
+}
+gallery('#reviews','reviews',REVIEWS,'3/4','家长评价截图','Parent review');
+(function(){ const k = $('#bandk'); const one = REVIEWS.map(f => `<figure class="ph"><img src="assets/reviews/${f}" alt="" draggable="false" onerror="this.parentNode.classList.add('empty')"></figure>`).join('');
+  k.innerHTML = one + one + one + one; })();
+const LB = {
+  open(src){ $('#lb img').src = src; $('#lb').classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => $('#lb').classList.add('show'))); window.__lb = true; },
+  close(){ $('#lb').classList.remove('show'); window.__lb = false; setTimeout(() => { if(!window.__lb) $('#lb').classList.remove('on'); }, 300); }
+};
+document.addEventListener('click', e => {
+  if(e.target.closest('#lbx') || (e.target.closest('#lb') && !e.target.closest('#lb img'))) return LB.close();
+  if(e.target.closest('#lb img')) return LB.close();
+  const oc = e.target.closest('.orb'), im = oc ? oc.querySelector('img') : e.target.closest('.ph img, .card3 img, #portrait img');   // 点照片卡片的任何地方都能放大
+  if(im && im.src && !window.__moved) LB.open(im.src);
+});
+addEventListener('keydown', e => { if(e.key === 'Escape' && window.__lb) LB.close(); });
+
+// 单词卡
+const WORDS = [['Terima kasih','谢谢'],['Selamat pagi','早上好'],['Berapa harganya?','多少钱？'],['Saya mahu minum teh.','我想喝茶。']];
+$('#cards').innerHTML = WORDS.map(w => `<div class="flip" data-t="${w[0]}"><div><i class="f1">${w[0]}<small>▶</small></i><i class="f2">${w[1]}</i></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(c => c.onclick = () => {
+  c.classList.toggle('on');
+  if(c.classList.contains('on') && 'speechSynthesis' in window){
+    const u = new SpeechSynthesisUtterance(c.dataset.t); u.lang = 'ms-MY'; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+});
+
+// 滚动：首屏视频 + 横向卡片 + 进度条
+const hz = $('#hz'), tk = $('#track'), bar = $('#bar');
+function sticky(sec){ const r = sec.getBoundingClientRect(); return cl(-r.top / (sec.offsetHeight - innerHeight)); }
+let P = 0;
+function onScroll(){
+  if(hz.offsetParent) tk.style.transform = `translateX(${-Math.max(0, tk.scrollWidth - innerWidth) * sticky(hz)}px)`;
+}
+addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
+
+// ===== 第一幕：学生照片环绕老师，鼠标悬停有反应，点击放大，关闭后回到原状 =====
+(function(){
+  const wrap = $('#orbitwrap'), box = $('#orbit'), por = $('#portrait'), st = $('#home');
+  let orbs = [], hov = null; const introEl = document.querySelector('.home .intro .sub2');
+  const probe = f => new Promise(r => { const i = new Image(); i.onload = () => r(f); i.onerror = () => r(null); i.src = 'assets/students/' + f; });
+  Promise.all(STUDENTS.map(probe)).then(l => {
+    const files = l.filter(Boolean), cwid = innerWidth >= 900 ? Math.min(260, Math.max(150, innerWidth*.16)) : Math.min(250, Math.max(104, innerWidth*.27)), n = Math.min(20, Math.max(7, Math.ceil((innerWidth + 3*cwid*1.14)/(cwid*1.14)))), demo = [1,2,3,4,5,6,7,8];
+    box.innerHTML = Array.from({length:n}, (_,i) => files.length
+      ? `<div class="orb" tabindex="0"><img src="assets/students/${files[i % files.length]}" alt="" draggable="false"></div>`
+      : `<div class="orb"><span style="font-size:26px">📷<br>${demo[i % 8]}</span></div>`).join('');        // 还没放照片时，用表情头像占位
+    orbs = [...box.children];
+    orbs.forEach(o => { o.addEventListener('pointerenter', () => hov = o); o.addEventListener('pointerleave', () => hov = null); });
+  });
+  const tv = por.querySelector('video');                                               // 画面中间放老师的视频：assets/teacher.mp4（静音、循环）
+  const pim = por.querySelector('img'); let tvOn = false;
+  function ready(){ por.classList.remove('empty'); const sp = por.querySelector('span'); if(sp) sp.remove(); }
+  tv.addEventListener('loadeddata', () => { tvOn = true; tv.style.display = ''; ready(); tv.play().catch(() => {}); }, {once:true});
+  const tryVideo = () => { tv.src = 'assets/teacher.mp4'; tv.load(); };
+  const t = new Image();                                                                // 优先用抠图 assets/teacher.png；没有再用视频 assets/teacher.mp4
+  t.onload = () => {
+    let src = t.src, ar = t.naturalWidth / t.naturalHeight;
+    try {                                                                               // 自动裁掉透明的空白边，让人物填满高度
+      const c = document.createElement('canvas'); c.width = t.naturalWidth; c.height = t.naturalHeight;
+      const g = c.getContext('2d'); g.drawImage(t, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+      for(let y = 0; y < c.height; y += 2) for(let x = 0; x < c.width; x += 2){ if(d[(y*c.width + x)*4 + 3] > 24){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; } }
+      if(x1 > x0 && y1 > y0 && (x1 - x0 < c.width*.97 || y1 - y0 < c.height*.97)){
+        const o = document.createElement('canvas'); o.width = x1 - x0 + 2; o.height = y1 - y0 + 2; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+        src = o.toDataURL('image/png'); ar = o.width / o.height; }
+    } catch(e) {}
+    pim.src = src; por.style.aspectRatio = ar.toFixed(4); por.classList.add('cut'); ready();
+  };
+  t.onerror = tryVideo; t.src = 'assets/teacher.png';
+  const ss = (a,b,x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); };
+  let off = 0, spd = 1, last = performance.now(), px = 0, py = 0, tx = 0, ty = 0, mx = 0, my = 0;      // 指针视差 / 磁吸
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let drag = false, dmoved = 0, lastX = 0, lastT = 0, vel = 0;                           // 拖动照片：跟着手/鼠标走，松手后带着惯性慢慢回到原来的速度
+  st.style.touchAction = 'pan-y'; st.style.userSelect = 'none';                          // 上下滑动照常翻页，左右拖动由我们接管
+  st.addEventListener('pointerdown', e => { if(e.target.closest('nav,a,button')) return; drag = true; dmoved = 0; lastX = e.clientX; lastT = performance.now(); window.__moved = false; });
+  addEventListener('pointermove', e => { if(!drag) return; const now = performance.now(), dx = e.clientX - lastX; if(!dx) return;
+    dmoved += Math.abs(dx); off -= dx; lastX = e.clientX;                                // 手往右拖，照片就往右走
+    const inst = -dx/Math.max((now - lastT)/1000, .008); vel = Math.max(-3500, Math.min(3500, vel*.6 + inst*.4)); lastT = now; }, {passive:true});
+  const endDrag = () => { if(drag){ drag = false; window.__moved = dmoved > 6; } };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  if(fine) addEventListener('pointermove', e => { tx = e.clientX/innerWidth - .5; ty = e.clientY/innerHeight - .5; }, {passive:true});
+  (function loop(now){
+    requestAnimationFrame(loop);
+    const dt = Math.min(.05, (now-last)/1000); last = now;
+    if(st.getBoundingClientRect().bottom < 0) return;                                  // 首页滑出屏幕后不再计算
+    const f = 0;                                                                         // 第一页不随滚动变化
+    const o = 1 - ss(.55,.95,f);
+    wrap.style.opacity = o.toFixed(3); wrap.style.visibility = o < .02 ? 'hidden' : 'visible';
+    if(o < .02){ if(tvOn && !tv.paused) tv.pause(); return; }
+    if(tvOn && tv.paused && tv.readyState > 2) tv.play().catch(() => {});
+    const w = st.clientWidth, h = st.clientHeight, push = 1 + ss(0,.9,f)*.22;            // 镜头慢推：往下滑，整体慢慢放大
+    let ph = h*(w < 640 ? .68 : .8), cy = h*(w < 640 ? .5 : .36);
+    if(w < 640){                                                                        // 手机竖屏：标题在上，照片墙在中间，老师在下；屏幕矮的时候自动压缩，不会盖住标题和脸
+      const ib = (introEl ? introEl.getBoundingClientRect().bottom - st.getBoundingClientRect().top : 0), eh0 = orbs.length ? orbs[0].offsetHeight : 70;
+      ph = Math.max(h*.36, Math.min(h*.74, h - ib - 8)); cy = Math.max(ib + 14 + eh0/2, h - ph + ph*.12); }
+    por.style.setProperty('--ph', ph + 'px');
+    const cx = w/2;   // 照片环在人物头部的高度，从人物两侧露出来                                         // 照片环的中心：在人物背后、胸口以上
+    px += (tx - px)*.08; py += (ty - py)*.08; mx += (tx*26 - mx)*.06; my += (ty*12 - my)*.06;                // 缓动跟随，停下后自然安静
+    por.style.transform = `translate(calc(-50% + ${mx.toFixed(1)}px),${my.toFixed(1)}px) scale(${push})`;      // 视频窗口轻微磁吸                         // 人物轻微磁吸
+    const slow = (window.__lb || hov) ? 0 : 1;                                           // 悬停或放大查看时，暂停移动
+    spd += (slow - spd)*.08; const base = (w < 640 ? 38 : 56)*spd;
+    if(drag){ if(performance.now() - lastT > 70) vel *= .8; }                            // 按住不动时，速度慢慢归零
+    else { vel += (base - vel)*(1 - Math.exp(-dt*2.4)); off += vel*dt; }                 // 松手后：惯性慢慢减速，回到原来的速度和方向                          // 照片在老师背后，一直向左移动
+    const ow = orbs.length ? orbs[0].offsetWidth : 120, gap = ow*1.14, n = orbs.length, total = n*gap;
+    orbs.forEach((el,i) => {
+      const x = (((i*gap - off) % total) + total) % total - gap*1.2;                       // 从右边进入，从左边离开，循环
+      const eh = el.offsetHeight, sc = 1;                              // 每张大小固定；鼠标碰到只发光，不放大，避免盖住旁边的照片
+      const nx = Math.max(-1.3, Math.min(1.3, (x + ow/2 - w/2)/(w/2)));                    // -1 最左，+1 最右
+      el.style.transform = `translate3d(${x.toFixed(2)}px,${(cy - eh/2).toFixed(2)}px,0) perspective(1200px) rotateY(${(-nx*30).toFixed(2)}deg) scale(${sc})`;   // 弧形墙：左边的朝右斜，右边的朝左斜，越靠边斜得越多
+      el.style.zIndex = el === hov ? 9 : 2; el.style.opacity = 1;
+    });
+  })(performance.now());
+})();
+
+// ===== 第二页：第一页"叠化"进入这条滚动视频（scroll-world-storytelling）；每个停顿点出现字幕/卡片；播完再叠化回第一页并循环 =====
+(function(){
+  const VIDEO = 'assets/scenes/story.mp4';        // 你的视频：16:9 横屏，约 19 秒（已用 ffmpeg 压过）
+  let STOPS = [1, 5, 8, 14], END = 19;    // 每个"停一下"的时间点（秒）；END = 视频结尾。想改位置，改这里
+  const TRAVEL = 24, DWELL = 115;          // 滚动长度（屏高 %）：每秒视频占多少 / 每次停顿
+  const LOOP = true;                       // true：滑到最后一页再往下滑，淡出后回到第一页重新开始（"其他板块"收起）
+  const story = $('#story'), vid = $('#sv'), home = $('#home'), vf = $('#vfall'), later = $('#later'), pn = [...document.querySelectorAll('.pn')];
+  if(LOOP) later.style.display = 'none';
+  const ss = (a,b,x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); };
+  let TL, dur = 0;
+  function build(){ const seg = []; if(STOPS[0] > 0) seg.push({k:'move', a:0, b:STOPS[0], len:STOPS[0]*TRAVEL});   // 先让水浇到树苗，再停下出字幕
+    STOPS.forEach((t,i) => { seg.push({k:'stop', i, t, len:DWELL}); const nx = i < STOPS.length-1 ? STOPS[i+1] : END; seg.push({k:'move', a:t, b:nx, len:(nx-t)*TRAVEL}); });
+    let c = 0; seg.forEach(s => { s.s = c; c += s.len; });
+    TL = {seg, total:c}; story.style.height = (c + 100) + 'dvh'; if(story.style.height === '') story.style.height = (c + 100) + 'svh'; }
+  build();
+  const vmsg = t => { const sp = vf.querySelector('span'); if(sp) sp.innerHTML = t; };
+  vid.addEventListener('error', () => { const c = vid.error ? vid.error.code : '?'; vf.classList.remove('hide'); vmsg('视频无法播放（错误代码 ' + c + '）<br>请截图发给 Jeremy 的助手<br>assets/scenes/story.mp4'); });
+  // 先把整条视频下载成一个文件再播放：滑动时不再依赖服务器分段读取，最稳
+  (async () => { vmsg('视频加载中…');
+    try{ let r = await fetch(VIDEO, {cache:'reload'}); if(!r.ok) r = await fetch(VIDEO.replace('story','stroy'), {cache:'reload'});   // 文件名不小心写成 stroy.mp4 也能找到
+      if(!r.ok) throw new Error('HTTP ' + r.status); const bl = await r.blob(); vid.src = URL.createObjectURL(bl); }
+    catch(e){ vmsg('视频文件读不到（' + e.message + '）<br>assets/scenes/story.mp4'); vid.src = VIDEO; }
+    vid.load(); })();
+  vid.addEventListener('loadedmetadata', () => { dur = vid.duration || 0; if(dur){ END = Math.max(STOPS[STOPS.length-1]+.5, dur-.05); build(); } });
+  vid.addEventListener('loadeddata', () => vf.classList.add('hide')); vid.addEventListener('canplay', () => vf.classList.add('hide'));
+  let kicked = false; const kick = () => { if(kicked) return; kicked = true; vid.play().then(() => vid.pause()).catch(() => {}); };
+  addEventListener('touchstart', kick, {once:true, passive:true}); addEventListener('pointerdown', kick, {once:true});
+
+  let sm = 0, cur = 0;
+  const vh = () => $('#sstage').clientHeight/100;                 // 1 个"屏高 %"等于多少像素
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const pgsch = $('#pgsch'), pgfin = $('#pgfin'), why = $('#why'), bar = $('#bar'), whyLi = [...document.querySelectorAll('#whyl li')], whyImg = [...document.querySelectorAll('#whyp img')]; let whyN = -1;
+  function frame(){
+    requestAnimationFrame(frame);
+    const sv = Math.max(0, Math.min(TL.total, -story.getBoundingClientRect().top / vh()));    // 只有视频这一段跟着滚动
+    sm += (sv - sm)*.16; if(Math.abs(sv - sm) > 40) sm = sv;
+    const x = sm; let sg = TL.seg[TL.seg.length-1];
+    for(const q of TL.seg){ if(x <= q.s + q.len){ sg = q; break; } }
+    const f = cl((x - sg.s)/sg.len);
+    let vt = END, act = -1, env = 0;
+    if(sg.k === 'stop'){ vt = sg.t; act = sg.i; env = ss(0,.16,f)*(1 - ss(.84,1,f)); }
+    else { vt = sg.a + (sg.b - sg.a)*f; }
+    if(bar){ const mx = document.documentElement.scrollHeight - innerHeight; bar.style.width = (mx > 0 ? cl(scrollY/mx)*100 : 0) + '%'; }
+    const R = el => el.getBoundingClientRect(), on = el => R(el).top < 40 && R(el).bottom > 40;
+    document.body.classList.toggle('lt', R(home).bottom > 40 || on(why) || on(pgsch) || on(pgfin));
+    { const r = R(why), p = Math.max(0, Math.min(.9999, -r.top/Math.max(1, r.height - innerHeight))), n = Math.floor(p*5);
+      if(n !== whyN){ whyN = n; whyLi.forEach((el,k) => el.classList.toggle('on', k === n)); whyImg.forEach((el,k) => el.classList.toggle('on', k === n)); } }      // 白底页面里，导航变深色
+    // 竖屏手机：画面横向裁切，让镜头跟着树苗/大树走（每个时间点主体的横向位置 %）
+    const FT = [0,5,8,14,19], FX = [62,68,34,70,50]; let fx = FX[FX.length-1]; for(let k=0;k<FT.length-1;k++){ if(vt <= FT[k+1]){ fx = FX[k] + (FX[k+1]-FX[k])*cl((vt-FT[k])/(FT[k+1]-FT[k])); break; } }
+    vid.style.objectPosition = fx.toFixed(1) + '% 50%'; if(window.__storm) window.__storm(vt, fx);
+    pn.forEach(el => { const o = +el.dataset.s === act ? env : 0; el.style.opacity = o.toFixed(2); el.style.visibility = o < .02 ? 'hidden' : 'visible'; el.style.setProperty('--ty', ((1-o)*18).toFixed(1) + 'px'); el.classList.toggle('on', o > .4); })
+    // 视频跟着滚动
+    cur += (vt - cur)*.2; if(dur && !vid.seeking && Math.abs(vid.currentTime - cur) > .02) vid.currentTime = cur;
+  }
+  requestAnimationFrame(frame);
+  // 无限循环：在最后一页再往下滑，整页淡出（白色）→ 瞬间回到第一页 → 淡入。不用自己拉回去
+  if(LOOP){
+    const wipe = $('#wipe'); let busy = false, ty0 = 0;
+    const atEnd = () => scrollY >= document.documentElement.scrollHeight - innerHeight - 3;
+    const restart = () => { if(busy) return; busy = true; wipe.classList.add('on'); setTimeout(() => { scrollTo({top:0, behavior:'instant'}); sm = 0; cur = 0; setTimeout(() => { wipe.classList.remove('on'); setTimeout(() => busy = false, 500); }, 120); }, 480); };
+    addEventListener('wheel', e => { if(e.deltaY > 4 && atEnd()) restart(); }, {passive:true});
+    addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, {passive:true});
+    addEventListener('touchmove', e => { if(ty0 - e.touches[0].clientY > 50 && atEnd()) restart(); }, {passive:true});
+    addEventListener('keydown', e => { if((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atEnd()) restart(); });
+  }
+
+// ===== 下雨 + 打雷：雨落在地上会有水花；轻碰小树苗，树苗会轻轻摇动（只在"困难"那一幕出现）=====
+(function(){
+  const stage = $('#sstage'), vid = $('#sv'), cv = $('#storm'), hint = $('#shint'); if(!stage || !cv) return;
+  const sc = $('#sway'), sg = sc.getContext('2d'), g = cv.getContext('2d'), RM = matchMedia('(prefers-reduced-motion:reduce)').matches, oc = document.createElement('canvas'), og = oc.getContext('2d');
+  let W = 0, H = 0, D = 1, drops = [], parts = [], rips = [], flash = 0, W8 = 0, fxp = 50, tapped = false, nextAuto = 4, T0 = performance.now(), ac = null, lastHover = 0, swA = 0, swT = 0;
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  function size(){ D = 1; W = stage.clientWidth; H = stage.clientHeight; cv.width = W*D; cv.height = H*D; g.setTransform(D,0,0,D,0,0); sc.width = W*D; sc.height = H*D; sg.setTransform(D,0,0,D,0,0); }
+  size(); addEventListener('resize', size);
+  function geo(){ const vw = vid.videoWidth||1920, vh = vid.videoHeight||1080, k = Math.max(W/vw, H/vh), dw = vw*k, dh = vh*k; return {ox:(W-dw)*fxp/100, oy:(H-dh)*.5, dw, dh, k, vw, vh}; }
+  // 4 个场景里"会摇的植物"在画面里的位置（视频坐标 0~1），t 是这一幕停留的秒数
+  const SC = [
+    {t:1, no:1, l:.49, r:.78, top:.24, base:.69, amp:10, om:7.5, pw:1.6, zh:'轻点小树苗', en:'Tap the sapling'},
+    {t:5, no:1, l:.51, r:.85, top:.21, base:.89, amp:11, om:7.0, pw:1.6, zh:'轻点小树苗', en:'Tap the sapling'},
+    {t:8,  l:.19, r:.48, top:.19, base:.88, amp:11, om:7.5, pw:1.6, zh:'轻点小树苗', en:'Tap the sapling'},
+    {t:14, l:.46, r:.92, top:.11, base:.84, amp:6,  om:4.2, pw:1.15, zh:'轻点大树', en:'Tap the tree'}];
+  let SAP = SC[2], SI = 2, SW = 0;
+  const toS = (nx,ny) => { const G = geo(); return [G.ox + nx*G.dw, G.oy + ny*G.dh]; };
+  // 雨滴：有远近。远的小而淡、落在远处的地面；近的长而亮、落在近处的地面
+  function mk(top){ const d = Math.pow(Math.random(), .8); return {x:rnd(-.2*W, W), y:top ? rnd(-H*.3, -10) : rnd(-H, H*.8), d, l:8 + 30*d, v:650 + 950*d, a:.05 + .2*d, gy:H*(.79 + .19*d)}; }
+  function thunder(){
+    try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state === 'suspended') ac.resume(); }catch(e){ return; }
+    if(ac.state !== 'running' || document.hidden) return;
+    const t = ac.currentTime + rnd(.6,1.5), len = 3.6, n = ac.createBuffer(1, ac.sampleRate*len, ac.sampleRate), d = n.getChannelData(0);
+    let b = 0; for(let i=0;i<d.length;i++){ b = b*.985 + (Math.random()*2-1)*.06; d[i] = b*(1 + Math.sin(i/ac.sampleRate*rnd(7,13))*.6); }
+    const src = ac.createBufferSource(); src.buffer = n; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.exponentialRampToValueAtTime(70, t+len);
+    const gn = ac.createGain(); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(1.5, t+.35); gn.gain.exponentialRampToValueAtTime(.001, t+len);
+    src.connect(lp); lp.connect(gn); gn.connect(ac.destination); src.start(t);
+  }
+  function inSap(cx, cy){ if(SW < .45 || SAP.no) return false; const G = geo(), nx = (cx - G.ox)/G.dw, ny = (cy - G.oy)/G.dh; return nx > SAP.l && nx < SAP.r && ny > SAP.top && ny < SAP.base + .04; }
+  // 树苗轻轻摇：把视频里树苗那一块，按高度切成细条，越高摇得越多
+  function sway(amp){ swA = Math.max(swA, (amp/11*SAP.amp)*Math.min(1.2, Math.max(.6, W/1800))); swT = 0; }
+  function shed(n){ if(SI !== 2) return; for(let i=0;i<n;i++){ const [x, y] = toS(rnd(SAP.l+.03,SAP.r-.03), rnd(SAP.top+.07,SAP.base-.15)); parts.push({x, y, vx:rnd(-30,30), vy:rnd(-30,10), life:1, r:rnd(1,2.4), s:false, gy:H*.93}); } }
+  function drawSway(){
+    // 用"平滑扭动"代替整块平移：越靠近植物中心扭得越多，越靠近边缘越不动，所以不会有别的东西被带着跑
+    const G = geo(), x0 = Math.max(0, G.ox + (SAP.l-.06)*G.dw), x1 = Math.min(W, G.ox + (SAP.r+.06)*G.dw), y0 = G.oy + (SAP.top-.04)*G.dh, y1 = G.oy + SAP.base*G.dh, w = Math.ceil(x1-x0), h = Math.ceil(y1-y0);
+    if(w < 10 || h < 10) return; const t = swT, A = swA*Math.exp(-t*1.5), om = SAP.om, st = 9, NC = 4, cw = w/NC, sy0 = (y0 - G.oy)/G.k, sx0 = (x0 - G.ox)/G.k, sm = v => v*v*(3 - 2*v);
+    sg.save(); sg.beginPath(); sg.rect(x0, y0, w, h); sg.clip();
+    for(let y = 0; y < h; y += st){ const u = Math.max(0, Math.min(1, (h - y)/(h*.86))), ey = sm(Math.min(1, y/(h*.16))), base = A*Math.pow(u,SAP.pw)*Math.sin(om*t - u*1.3)*ey;
+      for(let c = 0; c < NC; c++){ const xc = (c + .5)/NC, ex = sm(Math.min(1, Math.min(xc, 1-xc)/.26)), off = base*ex;
+        sg.drawImage(vid, sx0 + c*cw/G.k, sy0 + y/G.k, (cw + 1.5)/G.k, st/G.k + .01, x0 + c*cw + off, y0 + y, cw + 1.5, st + .5); } }
+    sg.restore();
+  }
+  function hit(cx, cy){ tapped = true; hint.style.opacity = 0; sway(11); shed(22); }
+  let pd = null;
+  stage.addEventListener('pointerdown', e => { if(e.target.closest('.pn.on, button, a, nav')) return; pd = {x:e.clientX, y:e.clientY, t:performance.now()}; }, {passive:true});
+  stage.addEventListener('pointerup', e => { if(!pd) return; const m = Math.hypot(e.clientX-pd.x, e.clientY-pd.y), dt = performance.now()-pd.t; pd = null;
+    const r = stage.getBoundingClientRect(); if(m < 14 && dt < 500 && inSap(e.clientX - r.left, e.clientY - r.top)) hit(e.clientX - r.left, e.clientY - r.top); }, {passive:true});
+  stage.addEventListener('pointermove', e => { if(e.pointerType !== 'mouse') return; const r = stage.getBoundingClientRect(), now = performance.now();
+    if(inSap(e.clientX - r.left, e.clientY - r.top) && now - lastHover > 700){ lastHover = now; tapped = true; hint.style.opacity = 0; sway(5); shed(5); } }, {passive:true});
+
+  let last = performance.now();
+  window.__storm = function(vt, fx){
+    fxp = fx; const now = performance.now(), dt = Math.min(.05, (now-last)/1000); last = now;
+    W8 = Math.max(0, 1 - Math.abs(vt - 8)/2.6);
+    { let bi = 0, bw = -1; SC.forEach((q,i) => { const w = Math.max(0, 1 - Math.abs(vt - q.t)/1.6); if(w > bw){ bw = w; bi = i; } }); SW = bw;
+      if(bi !== SI){ SI = bi; SAP = SC[bi]; swA = 0; hint.innerHTML = '<span class="zh">' + SAP.zh + '</span><span class="en">' + SAP.en + '</span>'; } }
+    const want = Math.round(200*W8*(RM?.3:1)); while(drops.length < want) drops.push(mk(false)); if(drops.length > want) drops.length = want + Math.floor((drops.length-want)*.9);
+    if(!tapped){ const [hx, hy] = toS((SAP.l+SAP.r)/2, SAP.top - .02); hint.style.left = hx + 'px'; hint.style.top = Math.max(70, hy - 40) + 'px'; hint.style.opacity = (SW > .75 && !SAP.no) ? 1 : 0; }
+    if(W8 > .5 && !RM && (now - T0)/1000 > nextAuto){ T0 = now; nextAuto = rnd(8,14); flash = .3; thunder(); }
+    if(SW < .3){ swA = 0; }
+    if(W8 < .02 && swA < .05 && !parts.length && !rips.length && flash < .01 && !drops.length){ if(cv._dirty){ g.clearRect(0,0,W,H); cv._dirty = false; } return; }
+    cv._dirty = true; g.clearRect(0,0,W,H);
+    // 树苗摇动（画在雨的下面）
+    sg.clearRect(0,0,W,H); if(swA > .05 && (vid.seeking || Math.abs(vid.currentTime - SAP.t) > .4)) swA = 0;   // 画面还在换/拖动时不画，避免出现错位的方块
+    if(swA > .05 && SW >= .3 && !RM && vid.readyState >= 2){ swT += dt; if(swA*Math.exp(-swT*1.5) < .15){ swA = 0; } else drawSway(); }
+    // 雨
+    g.lineCap = 'round';
+    for(const p of drops){ p.y += p.v*dt; p.x += p.v*dt*.18;
+      if(p.y >= p.gy){ if(W8 > .25){ }
+        Object.assign(p, mk(true)); continue; }
+      g.lineWidth = .6 + .9*p.d; g.strokeStyle = 'rgba(205,225,255,' + (p.a*Math.min(1, W8*1.4)).toFixed(2) + ')'; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.l*.18, p.y - p.l); g.stroke(); }
+    // 地面上的水圈（扁的椭圆，慢慢扩大变淡）
+    g.lineWidth = 1; for(let i = rips.length-1; i >= 0; i--){ const q = rips[i]; q.life -= dt*.8; if(q.life <= 0){ rips.splice(i,1); continue; } q.r = q.mr*(1 - Math.pow(q.life,1.6));
+      g.strokeStyle = 'rgba(215,232,255,' + (q.a*q.life*Math.min(1,W8*1.5)).toFixed(3) + ')'; g.beginPath(); g.ellipse(q.x, q.y, q.r, q.r*.26, 0, 0, 6.3); g.stroke(); }
+    // 溅起的小水珠
+    for(let i = parts.length-1; i >= 0; i--){ const q = parts[i]; q.vy += 900*dt; q.x += q.vx*dt; q.y += q.vy*dt; q.life -= dt*(q.gy ? 1.2 : 1.5); if(q.life <= 0 || (q.gy && q.vy > 0 && q.y >= q.gy)){ parts.splice(i,1); continue; }
+      g.fillStyle = 'rgba(220,238,255,' + Math.min(.85, q.life).toFixed(2) + ')'; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.3); g.fill(); }
+    if(flash > .01){ g.fillStyle = 'rgba(225,235,255,' + flash.toFixed(3) + ')'; g.fillRect(0,0,W,H); flash *= Math.pow(.02, dt); }
+  };
+})();
+  // ---------- 马来语小游戏 ----------
+  const Q = [
+    {m:'Kenal pasti ayat yang betul.', z:'找出正确的句子。', e:'Find the correct sentence.', a:2, r:[0,0,1,0],
+     o:['1) Jeremy suka Black Pink.','2) Jeremy sukai Black Pink.','3) Jeremy suka akan Black Pink.','4) Jeremy menyuka Black Pink.']},
+    {m:'Kenal pasti ayat yang salah ❌', z:'找出错误的句子。', e:'Find the incorrect sentence.', a:2, r:[1,1,0],
+     o:['A) Xiao Ming dimarahi Jimmy','B) Xiao Ming dimarahi oleh Jimmy','C) Xiao Ming dimarah oleh Jimmy']},
+    {m:'Tentukan ayat-ayat yang menyalahi hukum tatabahasa.', z:'找出违反语法规则的句子。', e:'Find the sentence that breaks the grammar rules.', a:0, r:[0,1,1],
+     o:['1) Saya hadir majlis hari jadi Jeremy.','2) Saya menghadiri majlis hari jadi Jeremy.','3) Saya hadir ke majlis hari jadi Jeremy.']}
+  ];
+  const G = $('#game'); let qi = 0, lock = false;
+  const tree = n => ['🌱','🌿','🌳','🌳'][n] + ' ' + '⭐'.repeat(n) + '☆'.repeat(3-n);
+  function render(){
+    if(qi >= Q.length){
+      G.innerHTML = `<div class="g-tree">🌳 ⭐⭐⭐</div><div class="g-win"><span class="zh">恭喜通关！你付出的每一分努力，终将成为成长的力量。</span><span class="en">Congratulations! Every bit of effort you put in will become the strength you need to grow.</span><br><button type="button" id="gr"><span class="zh">再玩一次</span><span class="en">Play again</span></button></div>`;
+      $('#gr').onclick = () => { qi = 0; render(); }; return;
+    }
+    const q = Q[qi];
+    G.innerHTML = `<h4><span class="zh">成长的路上，总会遇到挑战。通过马来语游戏挑战，帮助小树苗突破困难，继续茁壮成长！</span><span class="en">On the road to growth, there are always challenges. Beat the Malay game to help the little tree break through and keep growing!</span></h4>
+      <div class="g-tree">${tree(qi)}</div><div class="g-q">${q.m}</div><div class="g-hint"><span class="zh">${q.z}</span><span class="en">${q.e}</span></div><div class="g-o">${q.o.map((o,i) => `<button type="button" data-i="${i}">${o}</button>`).join('')}</div>`;
+    G.querySelectorAll('.g-o button').forEach(b => b.onclick = () => {
+      if(lock) return; const i = +b.dataset.i;
+      if(i === q.a){ lock = true; G.querySelectorAll('.g-o button').forEach((x,k) => { x.classList.remove('no'); x.classList.add(k === q.a ? 'right' : 'wrong'); }); setTimeout(() => { qi++; lock = false; render(); }, 2200); }
+      else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 450); }
+    });
+  }
+  render();
+})();
+
+// ===== 3D 旋转照片环：滚动、拖动都能转，背面的照片自动变暗 =====
+(function(){
+  const sec = $('#ringsec'), ring = $('#ring'), scn = $('#rscene'); let cards = [], N = 0;
+  const check = f => new Promise(r => { const im = new Image(); im.onload = () => r(f); im.onerror = () => r(null); im.src = 'assets/students/' + f; });
+  Promise.all(STUDENTS.map(check)).then(list => {
+    let files = list.filter(Boolean), demo = !files.length;
+    if(demo) files = [1,2,3,4,5,6,7,8].map(() => null);               // 还没放照片时，先显示 8 张示意卡
+    while(files.length < 6) files = files.concat(files);              // 照片太少时重复，保证环是圆的
+    ring.innerHTML = files.map((f,i) => f ? `<div class="card3"><img src="assets/students/${f}" alt="" draggable="false"></div>`
+      : `<div class="card3 demo"><div>${(i%8)+1}<small><span class="zh">学生照片</span><span class="en">Student photo</span></small></div></div>`).join('');
+    cards = [...ring.children]; N = cards.length; $('#rt').textContent = N; layout();
+  });
+  function layout(){
+    const R = (ring.offsetWidth/2) / Math.tan(Math.PI/N) * 1.1;
+    cards.forEach((c,i) => { c.dataset.a = i*360/N; c.style.transform = `rotateY(${i*360/N}deg) translateZ(${R}px)`; });
+  }
+  addEventListener('resize', () => N && layout());
+
+  let vis = false, down = false, sx = 0, moved = 0, drag = 0, auto = 0, cur = 0;
+  new IntersectionObserver(e => vis = e[0].isIntersecting).observe(sec);
+  scn.addEventListener('pointerdown', e => { down = true; sx = e.clientX; moved = 0; window.__moved = false; });
+  addEventListener('pointermove', e => { if(!down) return; const dx = e.clientX - sx; sx = e.clientX; drag += dx*.35; moved += Math.abs(dx); });
+  const up = () => { if(down){ window.__moved = moved > 6; down = false; } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+
+  (function loop(){
+    requestAnimationFrame(loop); if(!vis || !N) return;
+    const r = sec.getBoundingClientRect(), p = cl(-r.top / (sec.offsetHeight - innerHeight));
+    if(!down) auto += .04;
+    cur += (-p*360 + drag + auto - cur) * .08;                        // 滚动一圈 = 转一整圈，加缓动
+    ring.style.transform = `rotateX(-7deg) rotateY(${cur}deg)`;
+    let best = -2, bi = 0;
+    cards.forEach((c,i) => {
+      const a = (((+c.dataset.a + cur) % 360) + 540) % 360 - 180, f = Math.cos(a*Math.PI/180);   // 1 = 正对观众
+      c.style.opacity = (.25 + .75*Math.max(0,f)).toFixed(2); c.style.filter = `brightness(${(.45 + .55*Math.max(0,f)).toFixed(2)})`;
+      if(f > best){ best = f; bi = i; }
+    });
+    $('#rn').textContent = bi + 1;
+  })();
+})();
+
+// 渐显
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.2});
+document.querySelectorAll('.rv').forEach(n => io.observe(n));
+
+// ===== 背景音乐：点右上角喇叭播放/暂停（浏览器不允许自动播放）；歌曲文件放 assets/bgm.mp3 =====
+(function(){
+  const btn = $('#bgm'), tip = $('#bgmtip'), au = new Audio(); au.loop = true; au.volume = .35; au.preload = 'auto';
+  const say = t => { tip.textContent = t; tip.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => tip.classList.remove('on'), 3500); };
+  let loaded = false;
+  fetch('assets/bgm.mp3', {method:'HEAD'}).then(r => { if(r.ok) btn.hidden = false; }).catch(() => {});   // 找不到歌曲文件就不显示按钮
+  const setPlay = on => { btn.classList.toggle('play', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  let userPaused = false;
+  const start = async (fromUser) => {
+    try{
+      if(!loaded){ if(fromUser) say('歌曲加载中…'); const r = await fetch('assets/bgm.mp3'); if(!r.ok) throw new Error('HTTP ' + r.status); au.src = URL.createObjectURL(await r.blob()); loaded = true; }
+      au.muted = false; await au.play(); setPlay(true); tip.classList.remove('on'); return true;
+    }catch(e){ setPlay(false); if(fromUser) say('音乐无法播放：' + (e && e.name ? e.name : '') + ' ' + (e && e.message ? e.message : '') + '（请确认 assets/bgm.mp3 是 mp3 文件）'); return false; }
+  };
+  btn.onclick = async (e) => { e.stopPropagation(); if(!au.paused){ au.pause(); setPlay(false); userPaused = true; return; } userPaused = false; await start(true); };
+  // 一进网页就想开声音：浏览器规定必须先有一次点击/触摸/按键才允许出声，所以先尝试直接播，不行就在访客第一次点击或触摸页面的瞬间自动开始
+  const first = async ev => { if(ev.target && ev.target.closest && ev.target.closest('#bgm')) return; if(userPaused || !au.paused) return; if(await start(false)){ off(); } };
+  const evs = ['click','touchend','keydown']; const off = () => evs.forEach(t => document.removeEventListener(t, first, true));
+  evs.forEach(t => document.addEventListener(t, first, true));
+  start(false).then(ok => { if(ok) off(); });
+  document.addEventListener('visibilitychange', () => { if(document.hidden && !au.paused){ au.pause(); btn.classList.remove('play'); } });   // 切走页面自动暂停
+})();
+
+// 最后一页的视频：这一页出现时才播放，离开就暂停（省电）
+(function(){
+  const pnl = document.querySelector('.pn.fin'), fv = document.getElementById('finv'); if(!pnl || !fv) return;
+  const sync = () => { if(pnl.classList.contains('on')){ if(fv.paused) fv.play().catch(() => {}); } else if(!fv.paused) fv.pause(); };
+  new MutationObserver(sync).observe(pnl, {attributes:true, attributeFilter:['class']}); sync();
+})();
+
+// 家长反馈照片：自动慢慢滑动；鼠标/手指可以左右推动（松手有惯性）；碰到照片会发光；越靠左右两边越小、越侧转、越淡
+(function(){
+  const pnl = document.querySelector('.pn.band'), v = document.getElementById('bandv'), k = document.getElementById('bandk'); if(!pnl || !v || !k) return;
+  let x = 0, vel = 0, last = performance.now(), cards = [...k.children], unit = 0, drag = false, lx = 0, moved = 0, hover = false;
+  v.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') hover = true; }); v.addEventListener('pointerleave', () => hover = false);
+  v.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; moved = 0; vel = 0; window.__moved = false; v.classList.add('drag'); });
+  addEventListener('pointermove', e => { if(!drag) return; const dx = e.clientX - lx; lx = e.clientX; moved += Math.abs(dx); x -= dx; vel = vel*.5 + (-dx/Math.max(.008, 1/60))*.5; }, {passive:true});
+  const up = () => { if(drag){ drag = false; v.classList.remove('drag'); window.__moved = moved > 6; } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  (function loop(now){
+    requestAnimationFrame(loop); const dt = Math.min(.05, (now-last)/1000); last = now;
+    if(!pnl.classList.contains('on')) return;
+    if(!unit){ unit = k.scrollWidth/4; if(!unit) return; }
+    if(!drag){ x += (vel + (hover ? 0 : 46))*dt; vel *= Math.pow(.06, dt); }
+    x = ((x % unit) + unit) % unit; k.style.transform = `translateX(${-x}px)`;
+    const W = v.clientWidth, cx = W/2;
+    cards.forEach(c => { const r = c.offsetLeft - x + c.offsetWidth/2, n = Math.max(-1, Math.min(1, (r - cx)/cx)), a = Math.abs(n);
+      const sc = 1 - .3*a*a, o = 1 - .75*Math.pow(a,2.2);
+      c.style.transform = `rotateY(${(-n*38).toFixed(1)}deg) scale(${sc.toFixed(3)})`; c.style.opacity = o.toFixed(2); c.style.filter = a > .55 ? `blur(${((a-.55)*5).toFixed(1)}px)` : 'none'; });
+  })(performance.now());
+})();
+
+// ===== 照片水波纹：真实的水面模拟。手指/鼠标划过，水面跟着手走，留下一路尾波，慢慢平静 =====
+(function(){
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision mediump float;varying vec2 v;uniform sampler2D tex,hm;uniform vec2 sc,off,px;
+  void main(){
+    float hl=texture2D(hm,v-vec2(px.x,0.)).r, hr=texture2D(hm,v+vec2(px.x,0.)).r, hu=texture2D(hm,v-vec2(0.,px.y)).r, hd=texture2D(hm,v+vec2(0.,px.y)).r;
+    vec2 g=vec2(hr-hl,hd-hu);                              // 水面坡度
+    vec2 q=(v+g*.1)*sc+off; vec3 c=texture2D(tex,clamp(q,0.,1.)).rgb;     // 折射
+    float l=dot(normalize(vec3(-g*7.,1.)),normalize(vec3(-.35,-.55,.76)));  // 高光/阴影
+    c*=1.+(l-.76)*.55; c+=vec3(max(l-.95,0.)*.5);
+    gl_FragColor=vec4(c,1.); }`;
+  function sh(gl,t,src){ const o = gl.createShader(t); gl.shaderSource(o,src); gl.compileShader(o); return o; }
+  function setup(frame){
+    const img = frame.querySelector('img'); if(!img) return;
+    const cv = document.createElement('canvas'); cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y';
+    frame.style.position = 'relative'; frame.appendChild(cv);
+    const gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false}); if(!gl) return;
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl,gl.VERTEX_SHADER,VS)); gl.attachShader(pr, sh(gl,gl.FRAGMENT_SHADER,FS)); gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
+    const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const U = n => gl.getUniformLocation(pr,n); gl.uniform1i(U('tex'),0); gl.uniform1i(U('hm'),1);
+    const uSc = U('sc'), uOff = U('off'), uPx = U('px');
+    const tex = gl.createTexture(), htex = gl.createTexture();
+    // 水面高度网格（CPU 上做波动方程）：GW × GH
+    const GW = 144; let GH = 120, A = new Float32Array(GW*GH), B = new Float32Array(GW*GH), pix = new Uint8Array(GW*GH);
+    let ok = false, raf = 0, energy = 0;
+    function initGrid(){ const r = frame.clientHeight/Math.max(1,frame.clientWidth); GH = Math.max(32, Math.round(GW*r)); A = new Float32Array(GW*GH); B = new Float32Array(GW*GH); pix = new Uint8Array(GW*GH); }
+    function fit(){ const dpr = Math.min(2, devicePixelRatio||1), W = Math.max(2, Math.round(frame.clientWidth*dpr)), H = Math.max(2, Math.round(frame.clientHeight*dpr)); if(cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; initGrid(); } gl.viewport(0,0,cv.width,cv.height);
+      const ia = img.naturalWidth/img.naturalHeight, fa = cv.width/cv.height; let sx = 1, sy = 1; if(ia > fa) sx = fa/ia; else sy = ia/fa;
+      gl.uniform2f(uSc, sx, sy); gl.uniform2f(uOff, (1-sx)/2, (1-sy)/2); gl.uniform2f(uPx, 1/GW, 1/GH); }
+    function step(){                                         // 二维波动方程 + 阻尼
+      let e = 0; for(let y = 1; y < GH-1; y++){ for(let x = 1; x < GW-1; x++){ const i = y*GW + x;
+        let n = (A[i-1] + A[i+1] + A[i-GW] + A[i+GW])*.5 - B[i]; n *= .983; B[i] = n; e += n < 0 ? -n : n; } }
+      const t = A; A = B; B = t; energy = e; }
+    function draw(){ fit(); step(); if(!(frame.__sub)) step();
+      for(let i = 0; i < A.length; i++){ let h = A[i]*3 + .5; pix[i] = h < 0 ? 0 : h > 1 ? 255 : (h*255)|0; }
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, htex); gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GW,GH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,pix);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      raf = energy > .25 ? requestAnimationFrame(draw) : 0; }
+    function upload(){ if(!img.naturalWidth) return; try{ gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img); }catch(e){ return; }
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      ok = true; cv.style.display = 'block'; img.style.visibility = 'hidden'; initGrid(); if(!raf) raf = requestAnimationFrame(draw); }
+    img.addEventListener('load', upload); if(img.complete && img.naturalWidth) upload();
+    addEventListener('resize', () => { if(ok && !raf) raf = requestAnimationFrame(draw); });
+    // 在手划过的路径上一路"点水"，每一小段都插值，所以跟手很顺
+    function splat(gx, gy, str){ const R = 3.2, x0 = Math.max(1, Math.floor(gx-R*2)), x1 = Math.min(GW-2, Math.ceil(gx+R*2)), y0 = Math.max(1, Math.floor(gy-R*2)), y1 = Math.min(GH-2, Math.ceil(gy+R*2));
+      for(let y = y0; y <= y1; y++) for(let x = x0; x <= x1; x++){ const d2 = ((x-gx)*(x-gx) + (y-gy)*(y-gy))/(R*R); A[y*GW + x] -= str*Math.exp(-d2); } }
+    let px_ = null, py_ = null;
+    const toG = e => { const r = frame.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*GW, (e.clientY-r.top)/r.height*GH]; };
+    function drag(e, base){ if(!ok) return; const [gx, gy] = toG(e); if(gx < 0 || gx > GW || gy < 0 || gy > GH){ px_ = null; return; }
+      if(px_ === null){ px_ = gx; py_ = gy; splat(gx, gy, base*.02); } else { const dx = gx-px_, dy = gy-py_, dist = Math.hypot(dx,dy), n = Math.max(1, Math.ceil(dist/1.4)), str = Math.min(.03, .008 + dist*.0025)*base;
+        for(let k = 1; k <= n; k++) splat(px_ + dx*k/n, py_ + dy*k/n, str); px_ = gx; py_ = gy; }
+      if(!raf) raf = requestAnimationFrame(draw); }
+    frame.addEventListener('pointermove', e => drag(e, 1));
+    frame.addEventListener('pointerleave', () => { px_ = null; });
+    frame.addEventListener('pointerdown', e => { px_ = null; if(!ok) return; const [gx, gy] = toG(e); splat(gx, gy, .1); px_ = gx; py_ = gy; if(!raf) raf = requestAnimationFrame(draw); });
+    frame.addEventListener('pointerup', () => { px_ = null; });
+  }
+  document.querySelectorAll('#pgsch .fin-p, #pgfin .fin-p').forEach(setup);
+})();
+</script>
+</body>
+</html>
