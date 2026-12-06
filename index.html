@@ -722,8 +722,17 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
     const restart = () => { if(busy) return; busy = true; wipe.classList.add('on'); setTimeout(() => { scrollTo({top:0, behavior:'instant'}); sm = 0; cur = 0; setTimeout(() => { wipe.classList.remove('on'); setTimeout(() => busy = false, 500); }, 120); }, 480); };
     // 防误触：在最后一页，第一次下滑只"上膛"（提示变亮），停一下再下滑一次，才会回到第一页
     const again = document.querySelector('.again'); let lastEv = 0, armedAt = 0, armTimer = 0;
+    // 玩照片水波纹时（手按在照片上、或刚在照片上划过），不会触发回到第一页
+    let playUntil = 0, held = false, touchOnFin = false;
+    const inFin = t => !!(t && t.closest && t.closest('.fin-p'));
+    addEventListener('pointerdown', e => { if(inFin(e.target)){ held = true; playUntil = Infinity; } }, {passive:true, capture:true});
+    addEventListener('pointermove', e => { if(inFin(e.target)) playUntil = held ? Infinity : performance.now() + 1500; }, {passive:true, capture:true});
+    const endHold = () => { held = false; playUntil = performance.now() + 1500; };
+    addEventListener('pointerup', endHold, {passive:true}); addEventListener('pointercancel', endHold, {passive:true});
+    addEventListener('touchend', () => { touchOnFin = false; endHold(); }, {passive:true});
     const down = () => {
       const n = performance.now(), newG = n - lastEv > 350; lastEv = n;
+      if(touchOnFin || n < playUntil) return;
       if(!atEnd()){ armedAt = 0; return; }
       if(!newG) return;                                   // 同一次滑动的惯性，不算
       if(!armedAt || n - armedAt > 6000){ armedAt = n; if(again){ again.classList.add('arm'); clearTimeout(armTimer); armTimer = setTimeout(() => again.classList.remove('arm'), 6000); } return; }
@@ -731,7 +740,7 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
     };
     addEventListener('scroll', () => { if(!atEnd()){ armedAt = 0; if(again) again.classList.remove('arm'); } }, {passive:true});
     addEventListener('wheel', e => { if(e.deltaY > 4) down(); }, {passive:true});
-    addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; lastEv = 0; }, {passive:true});
+    addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; lastEv = 0; touchOnFin = inFin(e.target); if(touchOnFin) playUntil = Infinity; }, {passive:true});
     addEventListener('touchmove', e => { if(ty0 - e.touches[0].clientY > 50){ down(); ty0 = e.touches[0].clientY + 50; } }, {passive:true});
     addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') down(); });
   }
