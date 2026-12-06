@@ -341,7 +341,7 @@ body.lt #bgm{color:#14171f;border-color:#14171f;background:rgba(255,255,255,.6)}
 .why-p{position:relative;justify-self:end}
 .why-p img{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .6s,transform .9s}
 .why-p img.on{opacity:1;transform:none}
-@media(max-width:899px){.why-stage{grid-template-columns:1fr;gap:16px;padding:76px 20px 20px;align-content:start}.why-p{justify-self:center;width:min(86vw,calc(30vh*1.2))}.why-t h2{margin-bottom:12px}#whyl li{padding:4px 0}#whyl h3{font-size:19px}#whyl p{font-size:13px;padding-left:30px}}
+@media(max-width:899px){.why-stage{grid-template-columns:1fr;gap:16px;padding:76px 20px 20px;align-content:start}.why-p{justify-self:center;width:min(94vw,calc(40vh*1.2))}.why-t h2{margin-bottom:12px}#whyl li{padding:4px 0}#whyl h3{font-size:19px}#whyl p{font-size:13px;padding-left:30px}}
 
 #sway{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
@@ -718,10 +718,15 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
     const wipe = $('#wipe'); let busy = false, ty0 = 0;
     const atEnd = () => scrollY >= document.documentElement.scrollHeight - innerHeight - 3;
     const restart = () => { if(busy) return; busy = true; wipe.classList.add('on'); setTimeout(() => { scrollTo({top:0, behavior:'instant'}); sm = 0; cur = 0; setTimeout(() => { wipe.classList.remove('on'); setTimeout(() => busy = false, 500); }, 120); }, 480); };
-    addEventListener('wheel', e => { if(e.deltaY > 4 && atEnd()) restart(); }, {passive:true});
+    // 缓冲：到了最后一页，要停留超过 0.5 秒，再往下滑才会回到第一页（防止不小心滑到底就跳回去）
+    let endT = 0; const HOLD = 500;
+    const ready = () => { if(!atEnd()){ endT = 0; return false; } if(!endT){ endT = performance.now(); return false; } return performance.now() - endT > HOLD; };
+    addEventListener('scroll', () => { if(atEnd()){ if(!endT) endT = performance.now(); } else endT = 0; }, {passive:true});
+    const go = () => { if(ready()){ endT = 0; restart(); } };
+    addEventListener('wheel', e => { if(e.deltaY > 4) go(); }, {passive:true});
     addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, {passive:true});
-    addEventListener('touchmove', e => { if(ty0 - e.touches[0].clientY > 50 && atEnd()) restart(); }, {passive:true});
-    addEventListener('keydown', e => { if((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && atEnd()) restart(); });
+    addEventListener('touchmove', e => { if(ty0 - e.touches[0].clientY > 50) go(); }, {passive:true});
+    addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') go(); });
   }
 
 // ===== 下雨 + 打雷：雨落在地上会有水花；轻碰小树苗，树苗会轻轻摇动（只在"困难"那一幕出现）=====
