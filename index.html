@@ -2,6 +2,7 @@
 <html lang="zh-CN" translate="no">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="assets/teacher.png" fetchpriority="high">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
@@ -315,7 +316,7 @@ body.lt nav b,body.lt nav .nbtn,body.lt nav button,body.lt #lang{color:#14171f!i
 .pg-sch .sch2{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:26px;padding:0;border:0;font-size:clamp(14px,1.3vw,18px)}
 .pg-sch .sch2 b{color:#14171f;font-size:inherit}.pg-sch .sch2 span{color:#4a5160}
 .pg-sch .sch2 .tag{margin-left:8px;font-size:11px;vertical-align:middle}
-.again{margin-top:34px;font-size:13px;color:#8a90a0;letter-spacing:.06em}
+.again{margin-top:34px;font-size:13px;color:#8a90a0;letter-spacing:.06em;pointer-events:auto;cursor:pointer;padding:10px 0;display:inline-block}
 @keyframes armp{0%,100%{opacity:1}50%{opacity:.35}}
 .again.arm{animation:armp .9s ease-in-out infinite;color:#a8812f}
 #wipe{position:fixed;inset:0;z-index:40;background:#f7f6f2;opacity:0;pointer-events:none;transition:opacity .45s}
@@ -359,6 +360,8 @@ body.lt #bgm{color:#14171f;border-color:#14171f;background:rgba(255,255,255,.6)}
   .mquote{display:block;position:absolute;z-index:9;right:16px;bottom:15vh;max-width:44vw;text-align:right;font:italic 500 clamp(12px,3.4vw,15px)/1.5 Georgia,"Songti SC",serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);pointer-events:none;margin:0}
   .mquote i{display:block;margin-top:8px;font:600 clamp(9px,2.5vw,11px) system-ui,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#e8c98a}
 }
+</style>
+<style>
 </style>
 </head>
 <body>
@@ -433,7 +436,7 @@ body.lt #bgm{color:#14171f;border-color:#14171f;background:rgba(255,255,255,.6)}
     <p><span class="zh">Jeremy 老师在这里等你</span><span class="en">Teacher Jeremy is here waiting for you</span></p>
     <a class="gbtn wa-link" href="#">WhatsApp</a>
     <div class="flinks"><a href="https://www.instagram.com/ooijengherng" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@jeremyooijengherng" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/p/1XBuNm2mR3" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@ooijengherng9224/shorts" target="_blank" rel="noopener">YouTube</a><a href="https://xhslink.com/m/1V111NyzeX9" target="_blank" rel="noopener">小红书</a></div>
-    <div class="again"><span class="zh">再下滑一次，重新开始 ↓</span><span class="en">Scroll once more to start over ↓</span></div></div>
+    <div class="again"><span class="zh">点这里，或再下滑一次，重新开始 ↓</span><span class="en">Tap here, or scroll once more, to start over ↓</span></div></div>
   <div class="fin-p"><img src="assets/finale.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='assets/students/s1.jpg'}else{this.parentNode.style.display='none'}"></div>
 </section>
 <div id="wipe"></div>
@@ -718,7 +721,7 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
   // 无限循环：在最后一页再往下滑，整页淡出（白色）→ 瞬间回到第一页 → 淡入。不用自己拉回去
   if(LOOP){
     const wipe = $('#wipe'); let busy = false, ty0 = 0;
-    const atEnd = () => scrollY >= document.documentElement.scrollHeight - innerHeight - 3;
+    const atEnd = () => scrollY >= document.documentElement.scrollHeight - innerHeight - 40;   // 手机地址栏会伸缩，留一点余量
     const restart = () => { if(busy) return; busy = true; wipe.classList.add('on'); setTimeout(() => { scrollTo({top:0, behavior:'instant'}); sm = 0; cur = 0; setTimeout(() => { wipe.classList.remove('on'); setTimeout(() => busy = false, 500); }, 120); }, 480); };
     // 防误触：在最后一页，第一次下滑只"上膛"（提示变亮），停一下再下滑一次，才会回到第一页
     const again = document.querySelector('.again'); let lastEv = 0, armedAt = 0, armTimer = 0;
@@ -729,19 +732,26 @@ addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize',
     addEventListener('pointermove', e => { if(inFin(e.target)) playUntil = held ? Infinity : performance.now() + 1500; }, {passive:true, capture:true});
     const endHold = () => { held = false; playUntil = performance.now() + 1500; };
     addEventListener('pointerup', endHold, {passive:true}); addEventListener('pointercancel', endHold, {passive:true});
-    addEventListener('touchend', () => { touchOnFin = false; endHold(); }, {passive:true});
-    const down = () => {
+    addEventListener('touchend', e => {
+      // 在照片上：慢慢划/画圈 = 玩水波纹；又快又直的上划 = 想翻页，照样算一次下滑
+      const c = e.changedTouches && e.changedTouches[0];
+      if(touchOnFin && c){ const dy = tys - c.clientY, dx = Math.abs(c.clientX - tx0), dt = performance.now() - tt0;
+        touchOnFin = false; if(dy > 70 && dt < 800 && dx < dy*.9) down(true); }
+      touchOnFin = false; endHold(); }, {passive:true});
+    const down = force => {
+      if(!force && (touchOnFin || performance.now() < playUntil)) return;     // 玩水波纹时不算
       const n = performance.now(), newG = n - lastEv > 350; lastEv = n;
-      if(touchOnFin || n < playUntil) return;
       if(!atEnd()){ armedAt = 0; return; }
       if(!newG) return;                                   // 同一次滑动的惯性，不算
       if(!armedAt || n - armedAt > 6000){ armedAt = n; if(again){ again.classList.add('arm'); clearTimeout(armTimer); armTimer = setTimeout(() => again.classList.remove('arm'), 6000); } return; }
       if(n - armedAt > 700){ armedAt = 0; if(again) again.classList.remove('arm'); restart(); }
     };
-    addEventListener('scroll', () => { if(!atEnd()){ armedAt = 0; if(again) again.classList.remove('arm'); } }, {passive:true});
-    addEventListener('wheel', e => { if(e.deltaY > 4) down(); }, {passive:true});
-    addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; lastEv = 0; touchOnFin = inFin(e.target); if(touchOnFin) playUntil = Infinity; }, {passive:true});
+    addEventListener('scroll', () => { if(scrollY < document.documentElement.scrollHeight - innerHeight - 300){ armedAt = 0; if(again) again.classList.remove('arm'); } }, {passive:true});
+    addEventListener('wheel', e => { if(e.deltaY > 4) down(true); }, {passive:true});
+    let tx0 = 0, tt0 = 0, tys = 0;
+    addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; tx0 = e.touches[0].clientX; tys = ty0; tt0 = performance.now(); lastEv = 0; touchOnFin = inFin(e.target); if(touchOnFin) playUntil = Infinity; }, {passive:true});
     addEventListener('touchmove', e => { if(ty0 - e.touches[0].clientY > 50){ down(); ty0 = e.touches[0].clientY + 50; } }, {passive:true});
+    if(again) again.addEventListener('click', () => { armedAt = 0; again.classList.remove('arm'); restart(); });   // 点提示文字，直接回到第一页
     addEventListener('keydown', e => { if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') down(); });
   }
 
